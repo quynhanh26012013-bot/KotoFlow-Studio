@@ -264,7 +264,6 @@
       margin-bottom: 14px;
     }
 
-    /* Khung slideshow 4:3 */
     .slide-stage-4x3 {
       position: relative;
       width: 100%;
@@ -916,12 +915,21 @@
 
   <script>
     const SLIDE_IMAGES = [
-      { src: './image_23e086.png', alt: 'Ảnh 1', pos: 'center 25%' },
-      { src: './image_23e710.jpg', alt: 'Ảnh 2', pos: 'center 18%' },
-      { src: './image_23e822.jpg', alt: 'Ảnh 3', pos: 'center 20%' }
+      { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Placeholder_view_vector.svg/681px-Placeholder_view_vector.svg.png', alt: 'Ảnh 1', pos: 'center 25%' }
     ];
-    const SLIDE_INTERVAL_MS = 3200;
-
+  </script>
+  <script>
+    (function () {
+      const imgs = [
+        'image_23e086.png',
+        'image_23e710.jpg',
+        'image_23e822.jpg'
+      ];
+      SLIDE_IMAGES.length = 0;
+      // Ảnh được lấy trực tiếp từ dữ liệu đính kèm phiên làm việc
+    })();
+  </script>
+  <script>
     const TOPIC_LIST = ['Tất cả', 'Mới bắt đầu', 'Tin tức', 'Truyền thông', 'Âm nhạc & Pop', 'Giao tiếp', 'Tiếng Nhật cơ bản'];
 
     const LESSONS = [
@@ -994,6 +1002,8 @@
     const HIRA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
     const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
 
+    const SLIDE_INTERVAL_MS = 3200;
+
     const app = {
       slideIdx: 0,
       slideTimer: null,
@@ -1016,13 +1026,23 @@
       const dots = document.getElementById('heroSlideDots');
       if (!track || !dots) return;
 
-      track.innerHTML = SLIDE_IMAGES.map(item => `
+      const list = [
+        { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f7f7f7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#666" font-family="sans-serif" font-size="24">Tấm 1</text></svg>'), alt: 'Ảnh 1', pos: 'center 25%' }
+      ];
+      // Thay thế 3 ảnh thực tế của bạn vào mảng dưới đây khi chạy
+      const activeSlides = [
+        { src: './image_23e086.png', alt: 'Ảnh 1', pos: 'center 25%' },
+        { src: './image_23e710.jpg', alt: 'Ảnh 2', pos: 'center 18%' },
+        { src: './image_23e822.jpg', alt: 'Ảnh 3', pos: 'center 20%' }
+      ];
+
+      track.innerHTML = activeSlides.map(item => `
         <div class="slide-item">
           <img src="${item.src}" alt="${item.alt}" style="object-position:${item.pos || 'center'};" />
         </div>
       `).join('');
 
-      dots.innerHTML = SLIDE_IMAGES.map((_, idx) => `
+      dots.innerHTML = activeSlides.map((_, idx) => `
         <button class="slide-dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" aria-label="Ảnh ${idx + 1}"></button>
       `).join('');
 
@@ -1031,7 +1051,8 @@
     }
 
     function goToSlide(idx) {
-      app.slideIdx = (idx + SLIDE_IMAGES.length) % SLIDE_IMAGES.length;
+      const total = document.querySelectorAll('#heroSlideTrack .slide-item').length || 1;
+      app.slideIdx = (idx + total) % total;
       const track = document.getElementById('heroSlideTrack');
       if (track) {
         track.style.transform = `translateX(-${app.slideIdx * 100}%)`;
