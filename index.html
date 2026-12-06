@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotoFlow Studio — Tự học Tiếng Anh & Tiếng Nhật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f3f7f6;
+      --bg-card: #ffffff;
+      --bg-soft: #eef5f3;
+      --primary: #14b885;
+      --primary-dark: #0d9469;
+      --primary-light: #dcfce7;
+      --accent-blue: #2563eb;
+      --accent-amber: #f59e0b;
+      --accent-rose: #e11d48;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Baloo 2', 'Noto Sans JP', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    .jp-text {
+      font-family: 'Noto Sans JP', 'Baloo 2', sans-serif;
+    }
+
+    .sidebar {
+      width: 82px;
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 8px;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand-mascot {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lang-switch-btn {
+      width: 54px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switch-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .lang-switch-btn .flag {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-item {
+      width: 58px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .nav-item span.icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .video-selector {
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      max-width: 340px;
+    }
+
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .mode-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(20, 184, 133, 0.28);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .voice-select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      max-width: 165px;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      border-color: #bfe7da;
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+
+    .jp-layers-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 7px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .jp-layers-bar.show {
+      display: flex;
+    }
+
+    .layer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .layer-toggle input {
+      accent-color: var(--accent-amber);
+    }
+
+    .view-section {
+      display: none;
+      padding: 18px 20px 36px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .word-breakdown-box {
+      margin-top: 14px;
+      background: #14171f;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .words-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      align-items: flex-end;
+    }
+
+    .word-token {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 7px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .word-token:hover {
+      background: rgba(20, 184, 133, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .word-ipa {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .word-main {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .sentence-vi-line {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e2e8f0;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      padding-top: 8px;
+    }
+
+    .caption-toolbar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .caption-toolbar-left,
+    .caption-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .practice-panel {
+      margin-top: 14px;
+      background: var(--bg-soft);
+      border: 1px solid #cce9df;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .practice-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .record-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .input-box,
+    .textarea-box,
+    .select-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .textarea-box {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .transcript-card {
+      position: sticky;
+      top: 68px;
+    }
+
+    .transcript-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .transcript-list {
+      max-height: 540px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .sub-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .sub-item:hover {
+      background: var(--bg-soft);
+      border-color: #bfe7da;
+    }
+
+    .sub-item.active {
+      background: #ecfdf5;
+      border-color: var(--primary);
+    }
+
+    .sub-play-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sub-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sub-en {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .sub-subline {
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sub-vi {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .custom-yt-box {
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .cambridge-panel {
+      margin-top: 14px;
+      border: 2px solid #93c5fd;
+      background: #eff6ff;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cambridge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cambridge-word {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kana-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .kana-tile:hover {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      transform: translateY(-2px);
+    }
+
+    .kana-char {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kana-romaji {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .chat-box {
+      height: 300px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 9px 13px;
+      border-radius: 13px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .msg-ai {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background: var(--primary);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .vocab-card-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-mascot" title="KotoFlow Studio" onclick="switchView('studio')">🐸</div>
+
+    <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLanguage()" title="Chuyển đổi Tiếng Anh / Tiếng Nhật">
+      <span class="flag" id="langFlag">🇺🇸</span>
+      <span id="langLabel">EN</span>
+    </button>
+
+    <button class="nav-item active" id="nav-studio" onclick="switchView('studio')">
+      <span class="icon">🎬</span>
+      <span>Video</span>
+    </button>
+
+    <button class="nav-item" id="nav-cambridge" onclick="switchView('cambridge')">
+      <span class="icon">📖</span>
+      <span>Từ vựng</span>
+    </button>
+
+    <button class="nav-item" id="nav-ai" onclick="switchView('ai')">
+      <span class="icon">🤖</span>
+      <span>AI & Ngữ pháp</span>
+    </button>
+
+    <button class="nav-item" id="nav-kana" onclick="switchView('kana')">
+      <span class="icon">あ</span>
+      <span>Chữ Nhật</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" onclick="openSettingsModal()" title="Cài đặt Gemini API Key">
+        <span class="icon">⚙️</span>
+        <span>API</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <select class="video-selector" id="videoSelect" onchange="onSelectVideo(this.value)"></select>
+
+        <div class="mode-pills" id="modePills">
+          <button class="mode-pill active" data-mode="shadowing" onclick="setStudioMode('shadowing')">🗣️ Shadowing</button>
+          <button class="mode-pill" data-mode="pronunciation" onclick="setStudioMode('pronunciation')">🎤 Phát âm</button>
+          <button class="mode-pill" data-mode="listening" onclick="setStudioMode('listening')">🎧 Luyện nghe</button>
+          <button class="mode-pill" data-mode="quiz" onclick="setStudioMode('quiz')">📝 Bài tập</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="voice-box">
+          <span>🎙️ Giọng nữ:</span>
+          <select class="voice-select" id="femaleVoiceSelect" onchange="onVoiceChange(this.value)"></select>
+          <button class="chip-btn" onclick="testFemaleVoice()" title="Nghe thử giọng nữ">Nghe thử</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="jp-layers-bar" id="jpLayersBar">
+      <div><strong>🇯🇵 Chế độ nhập môn Tiếng Nhật (từ số 0):</strong> Bật/tắt lớp chữ hỗ trợ theo ý bạn</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label class="layer-toggle"><input type="checkbox" id="toggleRomaji" checked onchange="renderAll()" /> Romaji</label>
+        <label class="layer-toggle"><input type="checkbox" id="toggleKana" checked onchange="renderAll()" /> Hiragana/Kanji</label>
+        <label class="layer-toggle"><input type="checkbox" id="toggleVi" checked onchange="renderAll()" /> Nghĩa Việt</label>
+      </div>
+    </div>
+
+    <section class="view-section active" id="view-studio">
+      <div class="studio-grid">
+        <div>
+          <div class="card">
+            <div class="video-frame-wrap">
+              <iframe id="ytPlayer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <div class="word-breakdown-box" id="wordBreakdownBox">
+              <div class="words-flex" id="wordsFlex"></div>
+              <div class="sentence-vi-line" id="activeSentenceVi"></div>
+            </div>
+
+            <div class="caption-toolbar">
+              <div class="caption-toolbar-left">
+                <button class="chip-btn active" id="btnToggleSub" onclick="toggleSubBox()">📄 Phụ đề</button>
+                <button class="chip-btn active" id="btnToggleVi" onclick="toggleViLine()">🌐 Bản dịch</button>
+                <button class="chip-btn active" id="btnToggleIpa" onclick="toggleIpaLine()">🔤 IPA / Romaji</button>
+                <button class="chip-btn" id="btnLoopSentence" onclick="toggleLoopSentence()">🔁 Lặp câu</button>
+              </div>
+              <div class="caption-toolbar-right">
+                <button class="chip-btn" onclick="prevSentence()">⏮️ Câu trước</button>
+                <button class="chip-btn active" onclick="speakActiveSentence(0.95)">🔊 Đọc rõ</button>
+                <button class="chip-btn" onclick="speakActiveSentence(0.72)">🐢 Đọc chậm</button>
+                <button class="chip-btn" onclick="nextSentence()">Câu sau ⏭️</button>
+              </div>
+            </div>
+
+            <div class="practice-panel" id="practicePanel"></div>
+
+            <div class="cambridge-panel" id="inlineCambridgeBox" style="display:none;"></div>
+
+            <div class="custom-yt-box">
+              <div style="font-weight:700; font-size:14px; margin-bottom:8px;">🔗 Dán link YouTube bất kỳ để luyện Shadowing & Phát âm</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <input type="text" class="input-box" id="customYtUrl" style="flex:1; min-width:220px;" placeholder="Dán link YouTube (VD: https://www.youtube.com/watch?v=...)" />
+                <input type="text" class="input-box" id="customYtTitle" style="width:190px;" placeholder="Tên bài luyện (tùy chọn)" />
+                <button class="btn btn-primary" onclick="loadCustomYouTube()">Nạp Video</button>
+              </div>
+              <details>
+                <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--primary-dark);">➕ Dán phụ đề/transcript cho video YouTube tự thêm (mỗi dòng 1 câu)</summary>
+                <textarea class="textarea-box" id="customYtTranscript" style="margin-top:8px;" placeholder="Dán mỗi câu một dòng tại đây..."></textarea>
+                <button class="btn btn-soft" style="margin-top:6px;" onclick="applyCustomTranscript()">Cập nhật câu luyện tập</button>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="card transcript-card" id="transcriptCard">
+          <div class="transcript-header">
+            <h3 style="font-size:16px; font-weight:800;">📜 Phụ đề tương tác</h3>
+            <input type="text" class="input-box" id="subSearchInput" style="width:170px; padding:5px 10px; font-size:12.5px;" placeholder="Tìm câu..." oninput="renderTranscriptList()" />
+          </div>
+          <div class="transcript-list" id="transcriptList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-cambridge">
+      <div class="two-col">
+        <div class="card">
+          <h2 style="font-size:19px; font-weight:800; margin-bottom:10px;">📖 Từ điển & Ngữ cảnh kiểu Cambridge</h2>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input type="text" class="input-box" id="dictSearchInput" placeholder="Nhập từ cần tra (VD: strategy, maintain, べんきょう, まいにち)..." onkeydown="if(event.key==='Enter') lookupDictionary()" />
+            <button class="btn btn-primary" onclick="lookupDictionary()">Tra từ</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="quickWordsRow"></div>
+          <div id="fullCambridgeResult"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:19px; font-weight:800; margin-bottom:10px;">🧠 Ôn tập từ vựng theo ngữ cảnh</h2>
+          <div id="contextQuizBox"></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">⭐ Sổ từ đã lưu (<span id="savedVocabCount">0</span>)</h3>
+          <div id="savedVocabList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-ai">
+      <div class="two-col">
+        <div class="card">
+          <h2 style="font-size:19px; font-weight:800; margin-bottom:8px;">🤖 Luyện nói & Hội thoại với AI</h2>
+          <div class="chat-box" id="aiChatBox"></div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="input-box" id="aiChatInput" placeholder="Nhập câu trả lời hoặc bấm Nói mic..." onkeydown="if(event.key==='Enter') sendAiChat()" />
+            <button class="btn btn-soft" onclick="startSpeechInput('aiChatInput')">🎤</button>
+            <button class="btn btn-primary" onclick="sendAiChat()">Gửi</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:19px; font-weight:800; margin-bottom:8px;">✍️ Chữa lỗi sai ngữ pháp</h2>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">
+            Với tiếng Nhật, bạn có thể gõ <b>Romaji</b> (VD: <i>watashi wa gakusei desu</i>) hoặc chữ Nhật đều được.
+          </p>
+          <textarea class="textarea-box" id="grammarInput" placeholder="Nhập câu bạn muốn kiểm tra ngữ pháp..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-primary" onclick="checkGrammar()">🔍 Kiểm tra & Sửa lỗi</button>
+            <button class="btn btn-soft" onclick="fillSampleGrammarError()">Dán câu mẫu có lỗi</button>
+          </div>
+          <div id="grammarResultBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-kana">
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:19px; font-weight:800;">🇯🇵 Bảng chữ cái Tiếng Nhật (Xuất phát từ số 0)</h2>
+            <p style="font-size:13.5px; color:var(--text-muted);">Bấm vào từng chữ để nghe giọng nữ phát âm chuẩn và xem Romaji.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" id="btnHiragana" onclick="switchKanaSet('hiragana')">Hiragana (Chữ mềm)</button>
+            <button class="btn" id="btnKatakana" onclick="switchKanaSet('katakana')">Katakana (Chữ cứng)</button>
+          </div>
+        </div>
+        <div class="kana-grid" id="kanaGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">⚙️ Cài đặt Gemini API Key</h3>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
+        Không cần key vẫn dùng được đầy đủ chế độ luyện tập & phân tích mẫu sẵn. Nếu dán Gemini API Key, AI hội thoại và chữa ngữ pháp sẽ phản hồi linh hoạt theo mọi câu bạn nhập.
+      </p>
+      <input type="password" class="input-box" id="geminiApiKeyInput" placeholder="AIza..." />
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn" onclick="closeSettingsModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="saveApiKey()">Lưu API Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = {
+      en: [
+        {
+          id: 'en-study-strategy',
+          title: 'How to Maintain Study Strategy (EN)',
+          ytId: 'aircAruvnKk',
+          sentences: [
+            {
+              start: 10,
+              text: 'You just need to make your plan better.',
+              vi: 'Các bạn chỉ cần làm cho kế hoạch của mình tốt hơn.',
+              words: [
+                { w: 'You', ipa: 'juː' },
+                { w: 'just', ipa: 'dʒʌst' },
+                { w: 'need', ipa: 'niːd' },
+                { w: 'to', ipa: 'tə' },
+                { w: 'make', ipa: 'meɪk' },
+                { w: 'your', ipa: 'jɔːr' },
+                { w: 'plan', ipa: 'plæn' },
+                { w: 'better.', ipa: 'ˈbetər' }
+              ]
+            },
+            {
+              start: 18,
+              text: 'Am I learning something new every day?',
+              vi: 'Mỗi ngày mình có học được điều gì mới không?',
+              words: [
+                { w: 'Am', ipa: 'æm' },
+                { w: 'I', ipa: 'aɪ' },
+                { w: 'learning', ipa: 'ˈlɜːnɪŋ' },
+                { w: 'something', ipa: 'ˈsʌmθɪŋ' },
+                { w: 'new', ipa: 'njuː' },
+                { w: 'every', ipa: 'ˈevri' },
+                { w: 'day?', ipa: 'deɪ' }
+              ]
+            },
+            {
+              start: 26,
+              text: 'Can I remember what I studied?',
+              vi: 'Mình có nhớ được những gì đã học không?',
+              words: [
+                { w: 'Can', ipa: 'kæn' },
+                { w: 'I', ipa: 'aɪ' },
+                { w: 'remember', ipa: 'rɪˈmembər' },
+                { w: 'what', ipa: 'wɒt' },
+                { w: 'I', ipa: 'aɪ' },
+                { w: 'studied?', ipa: 'ˈstʌdid' }
+              ]
+            },
+            {
+              start: 35,
+              text: 'You are on the right path.',
+              vi: 'Bạn đang đi đúng hướng rồi.',
+              words: [
+                { w: 'You', ipa: 'juː' },
+                { w: 'are', ipa: 'ɑːr' },
+                { w: 'on', ipa: 'ɒn' },
+                { w: 'the', ipa: 'ðə' },
+                { w: 'right', ipa: 'raɪt' },
+                { w: 'path.', ipa: 'pɑːθ' }
+              ]
+            }
+          ],
+          quiz: {
+            q: 'Điền từ đúng vào chỗ trống: "You just need to ____ your plan better."',
+            options: ['make', 'do', 'say'],
+            answer: 'make',
+            explain: 'Collocation chuẩn: "make a plan better" (làm cho kế hoạch tốt hơn).'
+          }
+        }
+      ],
+      ja: [
+        {
+          id: 'ja-intro-basics',
+          title: 'Chào hỏi & Tự giới thiệu nhập môn (JA - Từ số 0)',
+          ytId: '8plW2_5L1sI',
+          sentences: [
+            {
+              start: 5,
+              text: 'はじめまして。わたしは けんじ です。',
+              romaji: 'Hajimemashite. Watashi wa Kenji desu.',
+              vi: 'Rất vui được làm quen. Tôi là Kenji.',
+              words: [
+                { w: 'はじめまして。', ipa: 'hajimemashite' },
+                { w: 'わたしは', ipa: 'watashi wa' },
+                { w: 'けんじ', ipa: 'Kenji' },
+                { w: 'です。', ipa: 'desu' }
+              ]
+            },
+            {
+              start: 14,
+              text: 'にほんごを まいにち べんきょう します。',
+              romaji: 'Nihongo o mainichi benkyō shimasu.',
+              vi: 'Tôi học tiếng Nhật mỗi ngày.',
+              words: [
+                { w: 'にほんごを', ipa: 'nihongo o' },
+                { w: 'まいにち', ipa: 'mainichi' },
+                { w: 'べんきょう', ipa: 'benkyō' },
+                { w: 'します。', ipa: 'shimasu' }
+              ]
+            },
+            {
+              start: 24,
+              text: 'きょうは とても いい てんき です ね。',
+              romaji: 'Kyō wa totemo ii tenki desu ne.',
+              vi: 'Hôm nay thời tiết đẹp thật nhỉ.',
+              words: [
+                { w: 'きょうは', ipa: 'kyō wa' },
+                { w: 'とても', ipa: 'totemo' },
+                { w: 'いい', ipa: 'ii' },
+                { w: 'てんき', ipa: 'tenki' },
+                { w: 'です ね。', ipa: 'desu ne' }
+              ]
+            }
+          ],
+          quiz: {
+            q: 'Trong câu "にほんごを まいにち べんきょう します", từ "まいにち" (mainichi) có nghĩa là gì?',
+            options: ['Mỗi ngày', 'Ngày mai', 'Hôm qua'],
+            answer: 'Mỗi ngày',
+            explain: 'まいにち (mainichi) = every day (mỗi ngày).'
+          }
+        }
+      ]
+    };
+
+    const CAMBRIDGE_DICT = {
+      strategy: {
+        word: 'strategy',
+        pos: 'noun [C/U]',
+        level: 'B1',
+        ipa: '/ˈstræt.ə.dʒi/',
+        def: 'A planned series of actions for achieving something, especially over a long period.',
+        viDef: 'Chiến lược — kế hoạch hành động có tính toán để đạt mục tiêu dài hạn.',
+        example: 'We need a clear strategy to remember new vocabulary.',
+        collocation: 'study strategy · develop a strategy',
+        contextGap: 'Good time management is a key ____ for passing the exam.',
+        options: ['strategy', 'weather', 'kitchen']
+      },
+      maintain: {
+        word: 'maintain',
+        pos: 'verb [T]',
+        level: 'B2',
+        ipa: '/meɪnˈteɪn/',
+        def: 'To continue to have or do something, or to keep something at a certain level.',
+        viDef: 'Duy trì, giữ vững đều đặn một thói quen hoặc mức độ nào đó.',
+        example: 'She maintains a daily speaking habit for 15 minutes.',
+        collocation: 'maintain a habit · maintain focus',
+        contextGap: 'It takes effort to ____ your motivation every week.',
+        options: ['maintain', 'forget', 'borrow']
+      },
+      remember: {
+        word: 'remember',
+        pos: 'verb [T/I]',
+        level: 'A2',
+        ipa: '/rɪˈmem.bər/',
+        def: 'To be able to bring a past fact, idea, or memory into your mind.',
+        viDef: 'Nhớ lại, ghi nhớ thông tin hoặc trải nghiệm đã qua.',
+        example: 'Reviewing sentences in context helps you remember words longer.',
+        collocation: 'remember to do sth · remember doing sth',
+        contextGap: 'I cannot ____ where I put my notebook.',
+        options: ['remember', 'decide', 'invite']
+      },
+      べんきょう: {
+        word: 'べんきょう (勉強)',
+        pos: 'danh từ / động từ (する)',
+        level: 'N5',
+        romaji: 'benkyō',
+        def: 'Studying or learning a subject or skill.',
+        viDef: 'Sự học, việc học tập (dùng kèm します thành "học").',
+        example: 'まいにち にほんごを べんきょう します。',
+        collocation: 'にほんごを べんきょう する (học tiếng Nhật)',
+        contextGap: 'Điền từ đúng: "まいにち ____ します。" (Học mỗi ngày)',
+        options: ['べんきょう', 'ごはん', 'でんしゃ']
+      },
+      まいにち: {
+        word: 'まいにち (毎日)',
+        pos: 'danh từ / phó từ thời gian',
+        level: 'N5',
+        romaji: 'mainichi',
+        def: 'Every day, day after day.',
+        viDef: 'Mỗi ngày, hằng ngày.',
+        example: 'まいにち 10ぷん しゃどういんぐ を します。',
+        collocation: 'まいにち あさ (mỗi buổi sáng)',
+        contextGap: 'Điền từ chỉ tần suất: "____ 30ぷん はなします。" (Nói 30 phút mỗi ngày)',
+        options: ['まいにち', 'きのう', 'どこ']
+      }
+    };
+
+    const HIRAGANA = [
+      ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+      ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+      ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+      ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+      ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['no','no'],
+      ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+      ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+      ['や','ya'],['ゆ','yu'],['よ','yo'],
+      ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+      ['わ','wa'],['を','o/wo'],['ん','n']
+    ];
+
+    const KATAKANA = [
+      ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],
+      ['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+      ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],
+      ['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+      ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],
+      ['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+      ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],
+      ['ヤ','ya'],['ユ','yu'],['ヨ','yo'],
+      ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],
+      ['ワ','wa'],['ヲ','o/wo'],['ン','n']
+    ];
+
+    const state = {
+      lang: 'en',
+      lessonIdx: 0,
+      sentenceIdx: 0,
+      mode: 'shadowing',
+      showSubBox: true,
+      showVi: true,
+      showIpa: true,
+      loopSentence: false,
+      selectedVoiceName: '',
+      customLessons: { en: [], ja: [] },
+      savedVocab: JSON.parse(localStorage.getItem('kotoflow_vocab') || '[]'),
+      geminiKey: localStorage.getItem('kotoflow_gemini_key') || '',
+      kanaSet: 'hiragana',
+      mediaRecorder: null,
+      audioChunks: []
+    };
+
+    function getAllLessonsForLang(lang = state.lang) {
+      return [...LESSONS[lang], ...state.customLessons[lang]];
+    }
+
+    function getCurrentLesson() {
+      const list = getAllLessonsForLang();
+      return list[state.lessonIdx] || list[0];
+    }
+
+    function getCurrentSentence() {
+      const lesson = getCurrentLesson();
+      return lesson.sentences[state.sentenceIdx] || lesson.sentences[0];
+    }
+
+    function populateFemaleVoices() {
+      const select = document.getElementById('femaleVoiceSelect');
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const langPrefix = state.lang === 'ja' ? 'ja' : 'en';
+      const matching = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+      const pool = matching.length ? matching : voices;
+
+      const femaleKeywords = ['female', 'aria', 'jenny', 'ava', 'samantha', 'victoria', 'zira', 'nanami', 'haruka', 'kyoko', 'ayumi', 'google 日本語'];
+      const sorted = [...pool].sort((a, b) => {
+        const aScore = femaleKeywords.some(k => a.name.toLowerCase().includes(k)) ? 1 : 0;
+        const bScore = femaleKeywords.some(k => b.name.toLowerCase().includes(k)) ? 1 : 0;
+        return bScore - aScore;
+      });
+
+      select.innerHTML = sorted.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+      if (state.selectedVoiceName && sorted.some(v => v.name === state.selectedVoiceName)) {
+        select.value = state.selectedVoiceName;
+      } else if (sorted[0]) {
+        state.selectedVoiceName = sorted[0].name;
+        select.value = sorted[0].name;
+      }
+    }
+
+    function onVoiceChange(name) {
+      state.selectedVoiceName = name;
+    }
+
+    function speakText(text, rate = 0.95, pitch = 1.08) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.lang === 'ja' ? 'ja-JP' : 'en-US';
+      utter.rate = rate;
+      utter.pitch = pitch;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const chosen = voices.find(v => v.name === state.selectedVoiceName);
+      if (chosen) utter.voice = chosen;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testFemaleVoice() {
+      if (state.lang === 'ja') {
+        speakText('こんにちは！いっしょに にほんご を れんしゅう しましょう！', 0.95, 1.1);
+      } else {
+        speakText('Hi there! Let us practice speaking clearly and confidently today!', 0.98, 1.08);
+      }
+    }
+
+    function speakActiveSentence(rate = 0.95) {
+      const s = getCurrentSentence();
+      speakText(s.text, rate, 1.08);
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'ja' : 'en';
+      state.lessonIdx = 0;
+      state.sentenceIdx = 0;
+      document.getElementById('langFlag').textContent = state.lang === 'en' ? '🇺🇸' : '🇯🇵';
+      document.getElementById('langLabel').textContent = state.lang === 'en' ? 'EN' : 'JA';
+      document.getElementById('jpLayersBar').classList.toggle('show', state.lang === 'ja');
+      populateFemaleVoices();
+      renderAll();
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      const navEl = document.getElementById(`nav-${viewName}`);
+      if (navEl) navEl.classList.add('active');
+    }
+
+    function setStudioMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      renderPracticePanel();
+    }
+
+    function renderVideoSelector() {
+      const select = document.getElementById('videoSelect');
+      const list = getAllLessonsForLang();
+      select.innerHTML = list.map((item, idx) => `<option value="${idx}" ${idx === state.lessonIdx ? 'selected' : ''}>${item.title}</option>`).join('');
+    }
+
+    function onSelectVideo(idx) {
+      state.lessonIdx = Number(idx);
+      state.sentenceIdx = 0;
+      loadLessonVideo();
+      renderAll();
+    }
+
+    function loadLessonVideo() {
+      const lesson = getCurrentLesson();
+      const s = getCurrentSentence();
+      const startSec = s ? s.start : 0;
+      document.getElementById('ytPlayer').src = `https://www.youtube.com/embed/${lesson.ytId}?start=${startSec}&rel=0`;
+    }
+
+    function selectSentence(idx) {
+      const lesson = getCurrentLesson();
+      if (idx < 0 || idx >= lesson.sentences.length) return;
+      state.sentenceIdx = idx;
+      loadLessonVideo();
+      renderWordBreakdown();
+      renderTranscriptList();
+      renderPracticePanel();
+    }
+
+    function prevSentence() {
+      const lesson = getCurrentLesson();
+      const nextIdx = (state.sentenceIdx - 1 + lesson.sentences.length) % lesson.sentences.length;
+      selectSentence(nextIdx);
+    }
+
+    function nextSentence() {
+      const lesson = getCurrentLesson();
+      const nextIdx = (state.sentenceIdx + 1) % lesson.sentences.length;
+      selectSentence(nextIdx);
+    }
+
+    function toggleSubBox() {
+      state.showSubBox = !state.showSubBox;
+      document.getElementById('btnToggleSub').classList.toggle('active', state.showSubBox);
+      document.getElementById('transcriptCard').style.display = state.showSubBox ? 'block' : 'none';
+    }
+
+    function toggleViLine() {
+      state.showVi = !state.showVi;
+      document.getElementById('btnToggleVi').classList.toggle('active', state.showVi);
+      renderWordBreakdown();
+    }
+
+    function toggleIpaLine() {
+      state.showIpa = !state.showIpa;
+      document.getElementById('btnToggleIpa').classList.toggle('active', state.showIpa);
+      renderWordBreakdown();
+    }
+
+    function toggleLoopSentence() {
+      state.loopSentence = !state.loopSentence;
+      document.getElementById('btnLoopSentence').classList.toggle('active', state.loopSentence);
+      if (state.loopSentence) {
+        speakActiveSentence(0.92);
+      }
+    }
+
+    function renderWordBreakdown() {
+      const s = getCurrentSentence();
+      const wordsFlex = document.getElementById('wordsFlex');
+      const showRomaji = state.lang === 'ja' ? document.getElementById('toggleRomaji').checked : state.showIpa;
+      const showKana = state.lang === 'ja' ? document.getElementById('toggleKana').checked : true;
+      const showVi = state.lang === 'ja' ? document.getElementById('toggleVi').checked : state.showVi;
+
+      wordsFlex.innerHTML = s.words.map(tok => {
+        const cleanWord = tok.w.replace(/[.,!?。、]/g, '');
+        return `
+          <div class="word-token" onclick="openCambridgeForWord('${cleanWord.replace(/'/g, "\\'")}')" title="Bấm để mở từ điển kiểu Cambridge">
+            ${(state.lang === 'en' ? state.showIpa : showRomaji) ? `<span class="word-ipa">${tok.ipa || ''}</span>` : ''}
+            <span class="word-main ${state.lang === 'ja' ? 'jp-text' : ''}">${showKana ? tok.w : (tok.ipa || tok.w)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const viEl = document.getElementById('activeSentenceVi');
+      viEl.style.display = showVi ? 'block' : 'none';
+      viEl.textContent = s.vi || '';
+    }
+
+    function renderTranscriptList() {
+      const lesson = getCurrentLesson();
+      const kw = (document.getElementById('subSearchInput').value || '').trim().toLowerCase();
+      const container = document.getElementById('transcriptList');
+
+      container.innerHTML = lesson.sentences
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => !kw || s.text.toLowerCase().includes(kw) || (s.vi || '').toLowerCase().includes(kw) || (s.romaji || '').toLowerCase().includes(kw))
+        .map(({ s, idx }) => `
+          <div class="sub-item ${idx === state.sentenceIdx ? 'active' : ''}" onclick="selectSentence(${idx})">
+            <div class="sub-play-icon">▶</div>
+            <div class="sub-content">
+              <div class="sub-en ${state.lang === 'ja' ? 'jp-text' : ''}">${s.text}</div>
+              ${state.lang === 'ja' && s.romaji && document.getElementById('toggleRomaji').checked ? `<div class="sub-subline">${s.romaji}</div>` : ''}
+              <div class="sub-vi">${s.vi || ''}</div>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderPracticePanel() {
+      const s = getCurrentSentence();
+      const lesson = getCurrentLesson();
+      const panel = document.getElementById('practicePanel');
+
+      if (state.mode === 'shadowing') {
+        panel.innerHTML = `
+          <div class="practice-title">
+            <span>🗣️ Chế độ Shadowing — Nghe & Nhại lại ngay theo nhịp</span>
+            <span class="badge badge-green">Bước 1: Nghe → Bước 2: Ghi âm → Bước 3: Nghe lại</span>
+          </div>
+          <div style="font-size:14px;">Câu mục tiêu: <b class="${state.lang === 'ja' ? 'jp-text' : ''}">${s.text}</b></div>
+          <div class="record-row">
+            <button class="btn btn-primary" onclick="speakActiveSentence(0.95)">🔊 Nghe mẫu</button>
+            <button class="btn btn-soft" onclick="startRecording()">⏺️ Ghi âm giọng bạn</button>
+            <button class="btn btn-danger" onclick="stopRecording()">⏹️ Dừng</button>
+            <audio id="playbackAudio" controls style="height:34px;"></audio>
+          </div>
+        `;
+      } else if (state.mode === 'pronunciation') {
+        panel.innerHTML = `
+          <div class="practice-title">
+            <span>🎤 Luyện phát âm & Kiểm tra độ khớp câu</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" class="input-box" id="pronounceInput" style="flex:1; min-width:200px;" placeholder="Bấm mic đọc hoặc gõ lại câu bạn vừa nghe..." />
+            <button class="btn btn-soft" onclick="startSpeechInput('pronounceInput')">🎤 Nói</button>
+            <button class="btn btn-primary" onclick="checkSentenceAccuracy()">Kiểm tra</button>
+          </div>
+          <div id="pronounceFeedback" style="margin-top:8px; font-size:13.5px; font-weight:700;"></div>
+        `;
+      } else if (state.mode === 'listening') {
+        panel.innerHTML = `
+          <div class="practice-title">
+            <span>🎧 Luyện nghe chép chính tả</span>
+            <button class="chip-btn" onclick="speakActiveSentence(0.8)">🐢 Nghe chậm 0.8x</button>
+          </div>
+          <input type="text" class="input-box" id="dictationInput" placeholder="Nghe câu và gõ lại những gì bạn nghe được..." />
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="checkDictation()">Chấm điểm</button>
+            <button class="btn" onclick="document.getElementById('dictationInput').value = '${s.text.replace(/'/g, "\\'")}'">Hiện đáp án</button>
+          </div>
+          <div id="dictationResult" style="margin-top:8px; font-size:13.5px; font-weight:700;"></div>
+        `;
+      } else {
+        const q = lesson.quiz || {
+          q: 'Chọn cách dùng đúng cho câu hiện tại:',
+          options: [s.text, 'Cách nói khác 1', 'Cách nói khác 2'],
+          answer: s.text,
+          explain: 'Hãy đối chiếu lại ngữ cảnh trong câu.'
+        };
+        panel.innerHTML = `
+          <div class="practice-title"><span>📝 Bài tập củng cố theo video</span></div>
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px;">${q.q}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${q.options.map(opt => `<button class="btn" onclick="checkLessonQuiz('${opt.replace(/'/g, "\\'")}', '${q.answer.replace(/'/g, "\\'")}', '${q.explain.replace(/'/g, "\\'")}')">${opt}</button>`).join('')}
+          </div>
+          <div id="lessonQuizResult" style="margin-top:8px; font-size:13.5px;"></div>
+        `;
+      }
+    }
+
+    function checkSentenceAccuracy() {
+      const target = getCurrentSentence().text.toLowerCase().replace(/[.,!?。、]/g, '').trim();
+      const got = (document.getElementById('pronounceInput').value || '').toLowerCase().replace(/[.,!?。、]/g, '').trim();
+      const el = document.getElementById('pronounceFeedback');
+      if (!got) {
+        el.innerHTML = '<span style="color:#be123c;">Bạn chưa nhập hoặc nói câu nào.</span>';
+        return;
+      }
+      if (got === target) {
+        el.innerHTML = '<span style="color:#15803d;">🎉 Chuẩn xác 100%! Giọng đọc và câu chữ đều khớp rất tốt.</span>';
+      } else {
+        el.innerHTML = `<span style="color:#b45309;">Câu mẫu: "${getCurrentSentence().text}" — Hãy thử đọc chậm từng cụm nhé!</span>`;
+      }
+    }
+
+    function checkDictation() {
+      const target = getCurrentSentence().text.toLowerCase().replace(/[.,!?。、]/g, '').trim();
+      const got = (document.getElementById('dictationInput').value || '').toLowerCase().replace(/[.,!?。、]/g, '').trim();
+      const el = document.getElementById('dictationResult');
+      el.innerHTML = got === target
+        ? '<span style="color:#15803d;">✅ Chính xác tuyệt đối!</span>'
+        : `<span style="color:#be123c;">Chưa khớp hoàn toàn. Đáp án: "${getCurrentSentence().text}"</span>`;
+    }
+
+    function checkLessonQuiz(chosen, answer, explain) {
+      const el = document.getElementById('lessonQuizResult');
+      if (chosen === answer) {
+        el.innerHTML = `<span style="color:#15803d; font-weight:700;">✅ Chính xác!</span> ${explain}`;
+      } else {
+        el.innerHTML = `<span style="color:#be123c; font-weight:700;">❌ Chưa đúng (${answer}).</span> ${explain}`;
+      }
+    }
+
+    function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('Trình duyệt của bạn chưa hỗ trợ ghi âm trực tiếp.');
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        state.audioChunks = [];
+        state.mediaRecorder = new MediaRecorder(stream);
+        state.mediaRecorder.ondataavailable = e => state.audioChunks.push(e.data);
+        state.mediaRecorder.onstop = () => {
+          const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
+          const audioEl = document.getElementById('playbackAudio');
+          if (audioEl) audioEl.src = URL.createObjectURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+        };
+        state.mediaRecorder.start();
+      }).catch(() => alert('Vui lòng cấp quyền Micro để ghi âm.'));
+    }
+
+    function stopRecording() {
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      }
+    }
+
+    function startSpeechInput(targetInputId) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert('Trình duyệt hiện tại không hỗ trợ Web Speech Recognition, bạn hãy gõ trực tiếp nhé.');
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = state.lang === 'ja' ? 'ja-JP' : 'en-US';
+      rec.onresult = event => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById(targetInputId).value = transcript;
+      };
+      rec.start();
+    }
+
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+      const match = (url || '').match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function loadCustomYouTube() {
+      const url = document.getElementById('customYtUrl').value.trim();
+      const vid = extractYouTubeId(url);
+      if (!vid) {
+        alert('Link YouTube chưa đúng định dạng. Hãy dán link dạng youtube.com/watch?v=... hoặc youtu.be/...');
+        return;
+      }
+      const title = document.getElementById('customYtTitle').value.trim() || `Video tự thêm (${vid})`;
+      const newLesson = {
+        id: 'custom-' + Date.now(),
+        title,
+        ytId: vid,
+        sentences: [
+          {
+            start: 0,
+            text: 'Listen carefully and shadow the speaker.',
+            vi: 'Hãy nghe kỹ và luyện shadowing theo người nói.',
+            words: [
+              { w: 'Listen', ipa: 'ˈlɪs.ən' },
+              { w: 'carefully', ipa: 'ˈkeə.fəl.i' },
+              { w: 'and', ipa: 'ænd' },
+              { w: 'shadow', ipa: 'ˈʃæd.əʊ' },
+              { w: 'the', ipa: 'ðə' },
+              { w: 'speaker.', ipa: 'ˈspiː.kər' }
+            ]
+          }
+        ]
+      };
+      state.customLessons[state.lang].push(newLesson);
+      state.lessonIdx = getAllLessonsForLang().length - 1;
+      state.sentenceIdx = 0;
+      loadLessonVideo();
+      renderAll();
+    }
+
+    function applyCustomTranscript() {
+      const lines = (document.getElementById('customYtTranscript').value || '')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+      if (!lines.length) return;
+      const lesson = getCurrentLesson();
+      lesson.sentences = lines.map((line, i) => ({
+        start: i * 6,
+        text: line,
+        vi: 'Câu tự thêm để luyện Shadowing / Phát âm',
+        words: line.split(/\s+/).map(w => ({ w, ipa: '' }))
+      }));
+      state.sentenceIdx = 0;
+      renderAll();
+    }
+
+    function buildCambridgeHtml(entry) {
+      return `
+        <div class="cambridge-head">
+          <div>
+            <span class="cambridge-word ${state.lang === 'ja' ? 'jp-text' : ''}">${entry.word}</span>
+            <span class="badge">${entry.pos}</span>
+            <span class="badge badge-green">${entry.level}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="chip-btn active" onclick="speakText('${entry.word.replace(/'/g, "\\'")}', 0.9)">🔊 Phát âm</button>
+            <button class="chip-btn" onclick="saveVocab('${entry.word.replace(/'/g, "\\'")}', '${entry.viDef.replace(/'/g, "\\'")}')">⭐ Lưu từ</button>
+          </div>
+        </div>
+        <div style="font-size:13px; color:#1e40af; font-weight:700; margin-top:4px;">${entry.ipa || entry.romaji || ''}</div>
+        <div style="margin-top:8px; font-size:14px;"><b>Định nghĩa:</b> ${entry.def}</div>
+        <div style="margin-top:4px; font-size:14px; color:#0f766e;"><b>Nghĩa tiếng Việt:</b> ${entry.viDef}</div>
+        <div style="margin-top:6px; font-size:13.5px;"><b>Ví dụ ngữ cảnh:</b> <i>"${entry.example}"</i></div>
+        <div style="margin-top:4px; font-size:13px; color:var(--text-muted);"><b>Kết hợp từ / Collocation:</b> ${entry.collocation}</div>
+      `;
+    }
+
+    function openCambridgeForWord(rawWord) {
+      const key = (rawWord || '').toLowerCase();
+      const found = CAMBRIDGE_DICT[key] || {
+        word: rawWord,
+        pos: state.lang === 'ja' ? 'từ vựng tiếng Nhật' : 'word',
+        level: state.lang === 'ja' ? 'N5–N4' : 'B1',
+        ipa: '',
+        def: `Entry for "${rawWord}" in your personal study context.`,
+        viDef: `Từ "${rawWord}" trong câu đang học — bấm Phát âm để nghe giọng nữ chuẩn.`,
+        example: getCurrentSentence().text,
+        collocation: 'Học từ trong câu hoàn chỉnh để nhớ tự nhiên hơn'
+      };
+      const box = document.getElementById('inlineCambridgeBox');
+      box.style.display = 'block';
+      box.innerHTML = buildCambridgeHtml(found) + `<div style="margin-top:8px; text-align:right;"><button class="chip-btn" onclick="document.getElementById('inlineCambridgeBox').style.display='none'">Đóng</button></div>`;
+    }
+
+    function lookupDictionary() {
+      const q = (document.getElementById('dictSearchInput').value || '').trim().toLowerCase();
+      if (!q) return;
+      const entry = CAMBRIDGE_DICT[q] || {
+        word: q,
+        pos: 'từ vựng',
+        level: 'B1',
+        ipa: '',
+        def: `Contextual definition for "${q}".`,
+        viDef: `Nghĩa ngữ cảnh của từ "${q}" (bạn có thể bấm Lưu từ vào sổ ôn tập).`,
+        example: `This is a practical example using "${q}" in daily communication.`,
+        collocation: `common use of ${q}`
+      };
+      document.getElementById('fullCambridgeResult').innerHTML = `<div class="cambridge-panel">${buildCambridgeHtml(entry)}</div>`;
+      renderContextQuiz(entry);
+    }
+
+    function renderQuickWords() {
+      const row = document.getElementById('quickWordsRow');
+      const keys = Object.keys(CAMBRIDGE_DICT);
+      row.innerHTML = keys.map(k => `<button class="chip-btn" onclick="document.getElementById('dictSearchInput').value='${k}'; lookupDictionary();">${k}</button>`).join('');
+    }
+
+    function renderContextQuiz(targetEntry = CAMBRIDGE_DICT.strategy) {
+      const box = document.getElementById('contextQuizBox');
+      box.innerHTML = `
+        <div style="font-size:14px; font-weight:700; margin-bottom:8px;">${targetEntry.contextGap}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${targetEntry.options.map(opt => `<button class="btn" onclick="alert('${opt === targetEntry.word.split(' ')[0] ? 'Chính xác! Từ này khớp nhất với ngữ cảnh câu.' : 'Chưa khớp ngữ cảnh, thử lại nhé!'}')">${opt}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function saveVocab(word, meaning) {
+      if (!state.savedVocab.some(item => item.word === word)) {
+        state.savedVocab.unshift({ word, meaning });
+        localStorage.setItem('kotoflow_vocab', JSON.stringify(state.savedVocab));
+      }
+      renderSavedVocab();
+    }
+
+    function renderSavedVocab() {
+      document.getElementById('savedVocabCount').textContent = state.savedVocab.length;
+      const list = document.getElementById('savedVocabList');
+      if (!state.savedVocab.length) {
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Chưa có từ nào được lưu. Bấm vào từ bất kỳ trên câu phụ đề để tra và lưu.</p>';
+        return;
+      }
+      list.innerHTML = state.savedVocab.map(item => `
+        <div class="vocab-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b>${item.word}</b>
+            <button class="chip-btn" onclick="speakText('${item.word.replace(/'/g, "\\'")}', 0.9)">🔊</button>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted);">${item.meaning}</div>
+        </div>
+      `).join('');
+    }
+
+    function initAiChatGreeting() {
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML = `
+        <div class="msg msg-ai">
+          ${state.lang === 'ja'
+            ? 'こんにちは！きょう は なに を れんしゅう しますか？(Xin chào! Hôm nay bạn muốn luyện tập gì?)'
+            : 'Hello! Let’s practice speaking together. What topic would you like to talk about today?'}
+        </div>
+      `;
+    }
+
+    async function sendAiChat() {
+      const input = document.getElementById('aiChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="msg msg-user">${text}</div>`;
+
+      let reply = '';
+      if (state.geminiKey) {
+        try {
+          const prompt = `You are a friendly, clear language tutor (${state.lang === 'ja' ? 'Japanese with Romaji and Vietnamese translation' : 'English with short Vietnamese tip'}). Reply naturally to: "${text}"`;
+          reply = await callGeminiApi(prompt);
+        } catch (e) {
+          reply = 'Không gọi được API key hiện tại, mình chuyển sang phản hồi mẫu nhé: Câu của bạn khá rõ ý, hãy thử nói thêm một lý do cụ thể nữa!';
+        }
+      } else {
+        reply = state.lang === 'ja'
+          ? `いい ぶん ですね！「${text}」— もう ひとこと そえて みましょう！(Câu hay đấy! Thử nói thêm một ý nữa nhé!)`
+          : `Great point! "${text}" makes sense. Can you give one more example from your daily routine?`;
+      }
+
+      box.innerHTML += `<div class="msg msg-ai">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+      speakText(reply.split('(')[0], 0.95, 1.08);
+    }
+
+    function fillSampleGrammarError() {
+      document.getElementById('grammarInput').value = state.lang === 'ja'
+        ? 'watashi wa gakusei desu ka? (muốn nói: Tôi là học sinh)'
+        : 'She don’t like study every day.';
+    }
+
+    async function checkGrammar() {
+      const sentence = document.getElementById('grammarInput').value.trim();
+      if (!sentence) return;
+      const box = document.getElementById('grammarResultBox');
+
+      if (state.geminiKey) {
+        try {
+          const prompt = `Analyze and fix grammar mistakes in this ${state.lang === 'ja' ? 'Japanese (including Romaji input)' : 'English'} sentence: "${sentence}". Explain clearly in Vietnamese, show the corrected sentence, and give a natural alternative.`;
+          const ans = await callGeminiApi(prompt);
+          box.innerHTML = `<div class="feedback-box">${ans.replace(/\n/g, '<br/>')}</div>`;
+          return;
+        } catch (e) {}
+      }
+
+      if (state.lang === 'ja') {
+        box.innerHTML = `
+          <div class="feedback-box">
+            <div><b>Chuyển đổi & chuẩn hóa:</b> わたしは がくせい です。(Watashi wa gakusei desu.)</div>
+            <div style="margin-top:4px;"><b>Giải thích:</b> Trợ từ <b>は (wa)</b> đứng sau chủ ngữ "tôi". Trợ từ <b>か (ka)</b> dùng cho câu hỏi, còn câu khẳng định kết thúc bằng <b>です (desu)</b>.</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="feedback-box">
+            <div><b>Lỗi sai thường gặp:</b> Chủ ngữ số ít <i>"She"</i> đi với <b>doesn't</b> (không dùng <i>don't</i>), và sau <i>like</i> dùng <b>to study / studying</b>.</div>
+            <div style="margin-top:4px;"><b>Câu sửa chuẩn:</b> <b>She doesn’t like studying every day.</b></div>
+          </div>
+        `;
+      }
+    }
+
+    async function callGeminiApi(promptText) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }]
+        })
+      });
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không có phản hồi.';
+    }
+
+    function switchKanaSet(setName) {
+      state.kanaSet = setName;
+      document.getElementById('btnHiragana').classList.toggle('btn-primary', setName === 'hiragana');
+      document.getElementById('btnKatakana').classList.toggle('btn-primary', setName === 'katakana');
+      renderKanaGrid();
+    }
+
+    function renderKanaGrid() {
+      const data = state.kanaSet === 'hiragana' ? HIRAGANA : KATAKANA;
+      document.getElementById('kanaGrid').innerHTML = data.map(([ch, rom]) => `
+        <div class="kana-tile" onclick="speakText('${ch}', 0.85, 1.1)">
+          <div class="kana-char jp-text">${ch}</div>
+          <div class="kana-romaji">${rom}</div>
+        </div>
+      `).join('');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('geminiApiKeyInput').value = state.geminiKey;
+      document.getElementById('settingsModal').classList.add('show');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('show');
+    }
+
+    function saveApiKey() {
+      state.geminiKey = document.getElementById('geminiApiKeyInput').value.trim();
+      localStorage.setItem('kotoflow_gemini_key', state.geminiKey);
+      closeSettingsModal();
+    }
+
+    function renderAll() {
+      renderVideoSelector();
+      renderWordBreakdown();
+      renderTranscriptList();
+      renderPracticePanel();
+      renderQuickWords();
+      renderContextQuiz();
+      renderSavedVocab();
+      initAiChatGreeting();
+      renderKanaGrid();
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateFemaleVoices;
+    }
+
+    populateFemaleVoices();
+    loadLessonVideo();
+    renderAll();
+  </script>
+</body>
+</html>
