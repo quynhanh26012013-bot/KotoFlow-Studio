@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotoFlow Studio — Học Tiếng Anh & Tiếng Nhật qua Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #faf8f6;
+      --bg-card: #ffffff;
+      --bg-soft: #f5eff3;
+      --ink-dark: #141416;
+      --text-main: #1e2026;
+      --text-muted: #666a73;
+      --primary: #14b885;
+      --primary-dark: #0d9469;
+      --primary-light: #dcfce7;
+      --rose: #e58ba6;
+      --rose-soft: #fdf2f6;
+      --border: #e8e4e8;
+      --shadow-sm: 0 4px 14px rgba(20, 20, 22, 0.04);
+      --shadow-md: 0 12px 28px rgba(20, 20, 22, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Baloo 2', 'Noto Sans JP', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .jp-text {
+      font-family: 'Noto Sans JP', 'Baloo 2', sans-serif;
+    }
+
+    /* Thanh điều hướng trên cùng */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Khung icon chủ đạo để trống chờ bạn tự chọn */
+    .icon-placeholder-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px dashed #cbd5e1;
+      background: #fafafa;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .main-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .main-tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-tab-btn:hover {
+      background: var(--rose-soft);
+      color: var(--ink-dark);
+    }
+
+    .main-tab-btn.active {
+      background: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: #cbd5e1;
+      background: #fafafa;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-dark {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    .btn-rose {
+      background: var(--rose-soft);
+      border-color: #f3c6d5;
+      color: #9d174d;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Banner "Biến mọi video yêu thích thành bài học" */
+    .hero-convert-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf6f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-convert-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #9d174d;
+      background: var(--rose-soft);
+      border: 1px solid #f5d0de;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-heading {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .hero-sub-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Khung hình ảnh để trống cho người dùng tự tạo */
+    .custom-image-blank-box {
+      width: 100%;
+      min-height: 185px;
+      border-radius: 16px;
+      border: 2px dashed #d8b4c4;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      gap: 4px;
+    }
+
+    .custom-image-blank-box .title-slot {
+      font-size: 13px;
+      font-weight: 800;
+      color: #9d174d;
+    }
+
+    .custom-image-blank-box .note-slot {
+      font-size: 12px;
+    }
+
+    /* Bộ lọc Trình độ & Mục tiêu */
+    .filter-strip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .select-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fafafa;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Dải thẻ chủ đề: Mới bắt đầu, Tin tức, Truyền thông... */
+    .topic-chips-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .topic-chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .topic-chip.active {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    /* Các mục khi lướt xuống: Playlist, B1 Trung cấp, Podcast, Đang thịnh hành... */
+    .shelf-section {
+      margin-bottom: 30px;
+    }
+
+    .shelf-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shelf-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .shelf-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .video-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #e2b8c8;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--ink-dark);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(20, 20, 22, 0.82);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Lưới Short dọc Anh - Nhật */
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .short-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .short-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .short-poster {
+      aspect-ratio: 9 / 13;
+      background: linear-gradient(160deg, #1b1b20 0%, #3a2330 100%);
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Chế độ Studio (Video bên trái + Luyện tập bên phải) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(370px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--ink-dark);
+    }
+
+    .player-box iframe,
+    .player-box video,
+    .player-box #ytStudioSlot {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .word-strip {
+      margin-top: 12px;
+      background: var(--ink-dark);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      text-align: center;
+    }
+
+    .words-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 11px;
+      align-items: flex-end;
+    }
+
+    .word-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .word-item:hover {
+      background: rgba(229, 139, 166, 0.25);
+    }
+
+    .word-ipa {
+      font-size: 11px;
+      color: #f9a8d4;
+      line-height: 1.2;
+    }
+
+    .word-main {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .vi-sub {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-size: 15px;
+      color: #e5e7eb;
+    }
+
+    .mode-bar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .score-card {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+
+    .score-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    .score-num.good {
+      color: var(--primary-dark);
+    }
+
+    .lines-scroll {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .line-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .line-item.active {
+      background: #ecfdf5;
+      border-color: var(--primary);
+    }
+
+    .cambridge-box {
+      margin-top: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kana-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .kana-tile:hover {
+      border-color: var(--primary);
+      background: #ecfdf5;
+    }
+  </style>
+</head>
+<body>
+  <!-- THANH ĐIỀU HƯỚNG CHÍNH -->
+  <header class="top-nav">
+    <div class="brand-group">
+      <!-- Ô icon chủ đạo để trống chờ bạn tự tạo / tự chọn -->
+      <div class="icon-placeholder-slot" id="mainIconSlot" onclick="switchPage('home')" title="Để trống chờ bạn tự chọn icon">ICON</div>
+      <div>
+        <div class="brand-title">KotoFlow Studio</div>
+        <div class="brand-sub">Học qua video · Tiếng Anh & Tiếng Nhật</div>
+      </div>
+    </div>
+
+    <nav class="main-tabs">
+      <button class="main-tab-btn active" id="tab-home" onclick="switchPage('home')">🏠 Trang chủ</button>
+      <button class="main-tab-btn" id="tab-add" onclick="openAddVideoModal()">➕ Thêm video</button>
+      <button class="main-tab-btn" id="tab-library" onclick="switchPage('library')">📚 Thư viện</button>
+      <button class="main-tab-btn" id="tab-explore" onclick="switchPage('explore')">🧭 Khám phá</button>
+      <button class="main-tab-btn" id="tab-short" onclick="switchPage('short')">⚡ Short</button>
+      <button class="main-tab-btn" id="tab-studio" onclick="switchPage('studio')">🎬 Studio</button>
+      <button class="main-tab-btn" id="tab-kana" onclick="switchPage('kana')">あ Chữ Nhật</button>
+      <button class="main-tab-btn" id="tab-ai" onclick="switchPage('ai')">🤖 AI & Ngữ pháp</button>
+    </nav>
+
+    <div class="top-actions">
+      <select class="select-pill" id="femaleVoiceSelect" onchange="state.voiceName = this.value" title="Giọng nữ Google"></select>
+      <button class="btn btn-rose" onclick="testFemaleVoice()">🎙️ Nghe thử</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. TRANG CHỦ -->
+    <section class="page-view active" id="page-home">
+      <!-- Khối: Biến mọi video yêu thích thành bài học -->
+      <div class="hero-convert-card">
+        <div>
+          <div class="hero-eyebrow">✦ HỌC QUA VIDEO · ENGLISH & JAPANESE</div>
+          <h1 class="hero-heading">Biến mọi video yêu thích thành bài học</h1>
+          <p class="hero-desc">Dán link YouTube hoặc tải lên video của bạn để học phụ đề song song, luyện shadowing, kiểm tra phát âm và tra từ kiểu Cambridge.</p>
+
+          <div class="hero-input-row">
+            <input type="text" class="input-box" id="heroYtUrl" placeholder="Dán link YouTube (VD: https://www.youtube.com/watch?v=...)" />
+            <button class="btn btn-primary" onclick="createLessonFromHeroUrl()">Tạo bài học ngay</button>
+          </div>
+
+          <div class="hero-sub-actions">
+            <label class="btn btn-rose" style="cursor:pointer;">
+              📁 Tải lên video
+              <input type="file" accept="video/*" style="display:none;" onchange="handleLocalVideoUpload(this.files[0])" />
+            </label>
+            <button class="btn btn-dark" onclick="switchPage('studio')">🎬 Mở Studio</button>
+          </div>
+        </div>
+
+        <!-- Khung hình ảnh để trống để bạn tự tạo -->
+        <div class="custom-image-blank-box" id="heroBlankImageSlot">
+          <div class="title-slot">[ KHUNG HÌNH ẢNH — ĐỂ TRỐNG ]</div>
+          <div class="note-slot">Chừa sẵn vị trí để bạn tự tạo / chèn hình ảnh của riêng mình</div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc Trình độ & Mục tiêu -->
+      <div class="filter-strip">
+        <div class="filter-group">
+          <span class="filter-label">🎯 Trình độ:</span>
+          <select class="select-pill" id="filterLevel" onchange="renderHomeShelves()">
+            <option value="all">Tất cả trình độ</option>
+            <option value="Beginner / N5">Mới bắt đầu (Beginner / N5)</option>
+            <option value="B1 Trung cấp">B1 Trung cấp</option>
+            <option value="B2 / N4">B2 / N4</option>
+          </select>
+
+          <span class="filter-label">📌 Mục tiêu:</span>
+          <select class="select-pill" id="filterGoal" onchange="renderHomeShelves()">
+            <option value="all">Tất cả mục tiêu</option>
+            <option value="Shadowing & Phát âm">Shadowing & Phát âm</option>
+            <option value="Nghe & Từ vựng">Nghe & Từ vựng</option>
+            <option value="Giao tiếp & Văn hóa">Giao tiếp & Văn hóa</option>
+          </select>
+        </div>
+
+        <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">
+          Video mẫu sẵn có phù hợp giới trẻ (EN & JA)
+        </div>
+      </div>
+
+      <!-- Các thẻ chủ đề: Mới bắt đầu, Tin tức, Truyền thông... -->
+      <div class="topic-chips-row" id="topicChipsRow"></div>
+
+      <!-- Các mục khi lướt xuống -->
+      <div id="homeShelvesContainer"></div>
+    </section>
+
+    <!-- 2. THƯ VIỆN -->
+    <section class="page-view" id="page-library">
+      <div class="shelf-header">
+        <div>
+          <h2 class="shelf-title">📚 Thư viện bài học của bạn</h2>
+          <p class="shelf-sub">Gồm các bài video mẫu, video bạn thêm từ link YouTube và video tải lên.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddVideoModal()">➕ Thêm video mới</button>
+      </div>
+      <div class="video-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- 3. KHÁM PHÁ (Video Tiếng Anh hoặc Tiếng Nhật) -->
+    <section class="page-view" id="page-explore">
+      <div class="shelf-header">
+        <div>
+          <h2 class="shelf-title">🧭 Khám phá video Tiếng Anh & Tiếng Nhật</h2>
+          <p class="shelf-sub">Chọn nhanh ngôn ngữ video bạn muốn khám phá.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" id="expAllBtn" onclick="setExploreLang('all')">Tất cả</button>
+          <button class="btn" id="expEnBtn" onclick="setExploreLang('en')">🇺🇸 Tiếng Anh</button>
+          <button class="btn" id="expJaBtn" onclick="setExploreLang('ja')">🇯🇵 Tiếng Nhật</button>
+        </div>
+      </div>
+      <div class="video-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- 4. SHORT (Video ngắn Anh - Nhật) -->
+    <section class="page-view" id="page-short">
+      <div class="shelf-header">
+        <div>
+          <h2 class="shelf-title">⚡ Short — Video ngắn Tiếng Anh & Tiếng Nhật</h2>
+          <p class="shelf-sub">Luyện nhanh từng câu ngắn gọn mỗi ngày, bấm vào thẻ để mở ngay trong Studio.</p>
+        </div>
+      </div>
+      <div class="shorts-grid" id="shortsGrid"></div>
+    </section>
+
+    <!-- 5. STUDIO HỌC TẬP SONG SONG -->
+    <section class="page-view" id="page-studio">
+      <div class="studio-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:13px; font-weight:800; color:#9d174d;" id="studioLessonTitle">JENNIE - Mantra</span>
+            <span style="font-size:12px; font-weight:700; color:var(--text-muted);" id="studioClock">⏱️ 00:00</span>
+          </div>
+
+          <div class="player-box" id="studioPlayerWrap">
+            <div id="ytStudioSlot"></div>
+          </div>
+
+          <div class="word-strip">
+            <div class="words-wrap" id="studioWordsWrap"></div>
+            <div class="vi-sub" id="studioViSub"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn" onclick="prevStudioLine()">⏮️ Câu trước</button>
+              <button class="btn btn-primary" onclick="speakStudioLine(0.95)">🔊 Nghe mẫu</button>
+              <button class="btn" onclick="nextStudioLine()">Câu sau ⏭️</button>
+            </div>
+            <label style="font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="syncFollowVideo" checked /> Phụ đề chạy theo video
+            </label>
+          </div>
+
+          <div class="cambridge-box" id="studioCambridgeBox" style="display:none;"></div>
+        </div>
+
+        <div class="card" id="studioRightPanel"></div>
+      </div>
+    </section>
+
+    <!-- 6. CHỮ NHẬT (HIRAGANA / KATAKANA TỪ SỐ 0) -->
+    <section class="page-view" id="page-kana">
+      <div class="card">
+        <div class="shelf-header">
+          <div>
+            <h2 class="shelf-title">🇯🇵 Bảng chữ cái Tiếng Nhật từ số 0</h2>
+            <p class="shelf-sub">Bấm vào từng ký tự để nghe giọng nữ Google đọc rõ ràng.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-dark" id="kBtnHira" onclick="switchKana('hiragana')">Hiragana</button>
+            <button class="btn" id="kBtnKata" onclick="switchKana('katakana')">Katakana</button>
+          </div>
+        </div>
+        <div class="kana-grid" id="kanaGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. AI HỘI THOẠI & CHỮA NGỮ PHÁP -->
+    <section class="page-view" id="page-ai">
+      <div class="two-col">
+        <div class="card">
+          <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">🤖 Luyện hội thoại với AI</h3>
+          <div id="aiMessages" style="height:250px; overflow-y:auto; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px;"></div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="input-box" id="aiPromptInput" placeholder="Nhập câu hỏi hoặc câu trả lời..." onkeydown="if(event.key==='Enter') runAiChat()" />
+            <button class="btn btn-primary" onclick="runAiChat()">Gửi</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">✍️ Chữa lỗi sai ngữ pháp</h3>
+          <textarea class="input-box" id="grammarTextInput" style="min-height:90px; width:100%; margin-bottom:8px;" placeholder="Nhập câu tiếng Anh hoặc tiếng Nhật cần kiểm tra..."></textarea>
+          <button class="btn btn-dark" onclick="runGrammarCheck()">Kiểm tra & Sửa lỗi</button>
+          <div id="grammarOutput" style="margin-top:10px; font-size:13.5px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL THÊM VIDEO -->
+  <div id="addVideoModal" style="display:none; position:fixed; inset:0; background:rgba(20,20,22,0.45); z-index:80; align-items:center; justify-content:center; padding:16px;">
+    <div class="card" style="max-width:480px; width:100%;">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">➕ Thêm video vào KotoFlow Studio</h3>
+      <input type="text" class="input-box" id="modalYtInput" style="width:100%; margin-bottom:8px;" placeholder="Dán link YouTube..." />
+      <input type="text" class="input-box" id="modalTitleInput" style="width:100%; margin-bottom:8px;" placeholder="Tên bài học..." />
+      <select class="select-pill" id="modalLangSelect" style="width:100%; margin-bottom:12px;">
+        <option value="en">🇺🇸 Tiếng Anh</option>
+        <option value="ja">🇯🇵 Tiếng Nhật</option>
+      </select>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeAddVideoModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="addVideoFromModal()">Lưu & Học ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      'Tất cả',
+      'Mới bắt đầu',
+      'Tin tức',
+      'Truyền thông',
+      'Âm nhạc & Pop',
+      'Giao tiếp',
+      'Tiếng Nhật cơ bản'
+    ];
+
+    const CATALOG = [
+      {
+        id: 'jennie-mantra',
+        title: 'JENNIE - Mantra',
+        lang: 'en',
+        ytId: 'qsQqvqyhbW4',
+        level: 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: ['Âm nhạc & Pop', 'Truyền thông'],
+        shelves: ['Đang thịnh hành', 'Playlist'],
+        sentences: [
+          { start: 0, end: 6, text: 'Pretty, pretty, pretty, pretty.', vi: 'Xinh đẹp, xinh đẹp, rạng rỡ hết nấc.', words: [{ w: 'Pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty.', ipa: 'ˈprɪt.i' }] },
+          { start: 6, end: 13, text: 'This that pretty-girl mantra, just touched down in L.A.', vi: 'Thần chú tự tin của những cô gái rạng rỡ, vừa đáp xuống L.A.', words: [{ w: 'This', ipa: 'ðɪs' }, { w: 'that', ipa: 'ðæt' }, { w: 'pretty-girl', ipa: 'ˈprɪt.i ɡɜːl' }, { w: 'mantra,', ipa: 'ˈmæn.trə' }, { w: 'just', ipa: 'dʒʌst' }, { w: 'touched', ipa: 'tʌtʃt' }, { w: 'down', ipa: 'daʊn' }, { w: 'in', ipa: 'ɪn' }, { w: 'L.A.', ipa: 'el eɪ' }] },
+          { start: 13, end: 20, text: "Pretty girls don't do drama 'less we wanna.", vi: 'Con gái xinh không dính drama trừ khi muốn.', words: [{ w: 'Pretty', ipa: 'ˈprɪt.i' }, { w: 'girls', ipa: 'ɡɜːlz' }, { w: "don't", ipa: 'dəʊnt' }, { w: 'do', ipa: 'duː' }, { w: 'drama', ipa: 'ˈdrɑː.mə' }, { w: "'less", ipa: 'les' }, { w: 'we', ipa: 'wiː' }, { w: 'wanna.', ipa: 'ˈwɒn.ə' }] },
+          { start: 20, end: 36, text: "Inside glowin' like the sun, you're gonna feel this every day.", vi: 'Bên trong tỏa sáng như ánh mặt trời, cảm nhận từng ngày.', words: [{ w: 'Inside', ipa: 'ˌɪnˈsaɪd' }, { w: "glowin'", ipa: 'ˈɡləʊ.ɪŋ' }, { w: 'like', ipa: 'laɪk' }, { w: 'the', ipa: 'ðə' }, { w: 'sun,', ipa: 'sʌn' }, { w: 'feel', ipa: 'fiːl' }, { w: 'every', ipa: 'ˈev.ri' }, { w: 'day.', ipa: 'deɪ' }] }
+        ]
+      },
+      {
+        id: 'en-b1-habits',
+        title: 'How to Build Better Daily Habits',
+        lang: 'en',
+        ytId: 'aircAruvnKk',
+        level: 'B1 Trung cấp',
+        goal: 'Nghe & Từ vựng',
+        topics: ['Truyền thông', 'Giao tiếp'],
+        shelves: ['B1 Trung cấp', 'Podcast'],
+        sentences: [
+          { start: 10, end: 18, text: 'You just need to make your plan better.', vi: 'Bạn chỉ cần làm cho kế hoạch của mình tốt hơn.', words: [{ w: 'You', ipa: 'juː' }, { w: 'just', ipa: 'dʒʌst' }, { w: 'need', ipa: 'niːd' }, { w: 'make', ipa: 'meɪk' }, { w: 'your', ipa: 'jɔːr' }, { w: 'plan', ipa: 'plæn' }, { w: 'better.', ipa: 'ˈbetər' }] },
+          { start: 18, end: 27, text: 'Am I learning something new every day?', vi: 'Mỗi ngày mình có học thêm điều gì mới không?', words: [{ w: 'Am', ipa: 'æm' }, { w: 'I', ipa: 'aɪ' }, { w: 'learning', ipa: 'ˈlɜːnɪŋ' }, { w: 'something', ipa: 'ˈsʌmθɪŋ' }, { w: 'new', ipa: 'njuː' }, { w: 'every', ipa: 'ˈev.ri' }, { w: 'day?', ipa: 'deɪ' }] }
+        ]
+      },
+      {
+        id: 'en-news-media',
+        title: 'Tech & Media Trends for Gen Z',
+        lang: 'en',
+        ytId: 'hnp1pt8biR0',
+        level: 'B2 / N4',
+        goal: 'Nghe & Từ vựng',
+        topics: ['Tin tức', 'Truyền thông'],
+        shelves: ['Podcast', 'Đang thịnh hành'],
+        sentences: [
+          { start: 5, end: 14, text: 'Creative tools help young learners study faster.', vi: 'Công cụ sáng tạo giúp người học trẻ tiếp thu nhanh hơn.', words: [{ w: 'Creative', ipa: 'kriˈeɪ.tɪv' }, { w: 'tools', ipa: 'tuːlz' }, { w: 'help', ipa: 'help' }, { w: 'young', ipa: 'jʌŋ' }, { w: 'learners', ipa: 'ˈlɜː.nəz' }, { w: 'study', ipa: 'ˈstʌd.i' }, { w: 'faster.', ipa: 'ˈfɑː.stər' }] }
+        ]
+      },
+      {
+        id: 'ja-intro-0',
+        title: 'Tiếng Nhật từ số 0: Chào hỏi & Giới thiệu',
+        lang: 'ja',
+        ytId: '8plW2_5L1sI',
+        level: 'Beginner / N5',
+        goal: 'Giao tiếp & Văn hóa',
+        topics: ['Mới bắt đầu', 'Tiếng Nhật cơ bản', 'Giao tiếp'],
+        shelves: ['Playlist', 'Mới bắt đầu'],
+        sentences: [
+          { start: 0, end: 8, text: 'はじめまして。わたしは けんじ です。', vi: 'Rất vui được làm quen. Tôi là Kenji.', words: [{ w: 'はじめまして。', ipa: 'hajimemashite' }, { w: 'わたしは', ipa: 'watashi wa' }, { w: 'けんじ', ipa: 'Kenji' }, { w: 'です。', ipa: 'desu' }] },
+          { start: 8, end: 18, text: 'にほんごを まいにち べんきょう します。', vi: 'Tôi học tiếng Nhật mỗi ngày.', words: [{ w: 'にほんごを', ipa: 'nihongo o' }, { w: 'まいにち', ipa: 'mainichi' }, { w: 'べんきょう', ipa: 'benkyō' }, { w: 'します。', ipa: 'shimasu' }] }
+        ]
+      }
+    ];
+
+    const SHORTS_LIST = [
+      { id: 's1', lang: 'en', tag: 'EN SHORT', title: 'Zero drama, pure glow.', sub: 'Không drama, chỉ tỏa sáng.', sample: 'Zero drama, pure glow.', ytId: 'qsQqvqyhbW4', start: 36 },
+      { id: 's2', lang: 'en', tag: 'EN SHORT', title: 'Stay consistent every day.', sub: 'Duy trì đều đặn mỗi ngày.', sample: 'Stay consistent every day.', ytId: 'aircAruvnKk', start: 18 },
+      { id: 's3', lang: 'ja', tag: 'JA SHORT · N5', title: 'きょうは いい てんき です ね', sub: 'Kyō wa ii tenki desu ne · Hôm nay trời đẹp nhỉ.', sample: 'きょうは いい てんき です ね', ytId: '8plW2_5L1sI', start: 16 },
+      { id: 's4', lang: 'ja', tag: 'JA SHORT · N5', title: 'まいにち れんしゅう します', sub: 'Mainichi renshū shimasu · Luyện tập mỗi ngày.', sample: 'まいにち れんしゅう します', ytId: '8plW2_5L1sI', start: 8 }
+    ];
+
+    const HIRAGANA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['no','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
+    const KATAKANA = HIRAGANA.map(([_, r], idx) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][idx], r]);
+
+    const state = {
+      activeTopic: 'Tất cả',
+      exploreLang: 'all',
+      currentLessonId: 'jennie-mantra',
+      lineIdx: 0,
+      studioMode: 'shadowing',
+      repeatLoop: false,
+      voiceName: '',
+      customVideos: [],
+      localVideoUrl: '',
+      scores: { accuracy: 0.0, fluency: 0.0, completeness: 0.0, overall: 0.0, spoken: '', note: '' },
+      kanaSet: 'hiragana',
+      ytPlayer: null,
+      ytReady: false,
+      syncInterval: null
+    };
+
+    function allLessons() {
+      return [...CATALOG, ...state.customVideos];
+    }
+
+    function currentLesson() {
+      return allLessons().find(x => x.id === state.currentLessonId) || CATALOG[0];
+    }
+
+    function currentLine() {
+      const l = currentLesson();
+      return l.sentences[state.lineIdx] || l.sentences[0];
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function populateVoices() {
+      const sel = document.getElementById('femaleVoiceSelect');
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const l = currentLesson();
+      const prefix = l && l.lang === 'ja' ? 'ja' : 'en';
+      const filtered = voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+      const pool = filtered.length ? filtered : voices;
+
+      const rank = v => {
+        const n = v.name.toLowerCase();
+        let sc = 0;
+        if (n.includes('google')) sc += 100;
+        if (n.includes('female') || n.includes('aria') || n.includes('jenny') || n.includes('nanami') || n.includes('haruka') || n.includes('kyoko')) sc += 40;
+        return sc;
+      };
+
+      const sorted = [...pool].sort((a, b) => rank(b) - rank(a));
+      sel.innerHTML = sorted.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+      if (sorted[0]) {
+        state.voiceName = sorted[0].name;
+        sel.value = sorted[0].name;
+      }
+    }
+
+    function speak(text, rate = 0.96, langOverride = null) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const langCode = langOverride || (currentLesson().lang === 'ja' ? 'ja-JP' : 'en-US');
+      u.lang = langCode;
+      u.rate = rate;
+      u.pitch = 1.08;
+      const v = (window.speechSynthesis.getVoices() || []).find(item => item.name === state.voiceName);
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function testFemaleVoice() {
+      const l = currentLesson();
+      if (l.lang === 'ja') {
+        speak('こんにちは！グーグルの おんなのこ ごえ で れんしゅう しましょう。', 0.96, 'ja-JP');
+      } else {
+        speak('Hi there! Ready to practice with a clear Google female voice?', 0.98, 'en-US');
+      }
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      const btn = document.getElementById(`tab-${pageId}`);
+      if (btn) btn.classList.add('active');
+
+      if (pageId === 'studio') {
+        mountStudioPlayer();
+        renderStudio();
+      }
+    }
+
+    function renderTopicChips() {
+      const row = document.getElementById('topicChipsRow');
+      row.innerHTML = TOPICS.map(t => `
+        <button class="topic-chip ${state.activeTopic === t ? 'active' : ''}" onclick="selectTopic('${t.replace(/'/g, "\\'")}')">${t}</button>
+      `).join('');
+    }
+
+    function selectTopic(topic) {
+      state.activeTopic = topic;
+      renderTopicChips();
+      renderHomeShelves();
+    }
+
+    function filteredCatalog() {
+      const lv = document.getElementById('filterLevel').value;
+      const gl = document.getElementById('filterGoal').value;
+      return allLessons().filter(item => {
+        const okLv = lv === 'all' || item.level === lv;
+        const okGl = gl === 'all' || item.goal === gl;
+        const okTp = state.activeTopic === 'Tất cả' || (item.topics || []).includes(state.activeTopic);
+        return okLv && okGl && okTp;
+      });
+    }
+
+    function makeVideoCardHtml(item) {
+      const thumb = `https://img.youtube.com/vi/${item.ytId}/hqdefault.jpg`;
+      return `
+        <div class="video-card" onclick="openLessonInStudio('${item.id}')">
+          <div class="thumb-wrap">
+            <img src="${thumb}" alt="${item.title}" />
+            <span class="thumb-badge">${item.lang === 'ja' ? '🇯🇵 JA' : '🇺🇸 EN'} · ${item.level}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-meta">
+              <span>${(item.topics || [])[0] || 'Video'}</span>
+              <span>Học ngay →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeShelves() {
+      const items = filteredCatalog();
+      const shelfNames = ['Đang thịnh hành', 'Playlist', 'B1 Trung cấp', 'Podcast', 'Mới bắt đầu'];
+      const container = document.getElementById('homeShelvesContainer');
+
+      const sectionsHtml = shelfNames.map(shelf => {
+        const matched = items.filter(v => (v.shelves || []).includes(shelf));
+        const listToShow = matched.length ? matched : (shelf === 'Đang thịnh hành' ? items : []);
+        if (!listToShow.length) return '';
+        return `
+          <div class="shelf-section">
+            <div class="shelf-header">
+              <h2 class="shelf-title">${shelf}</h2>
+              <span class="shelf-sub">${listToShow.length} bài học</span>
+            </div>
+            <div class="video-grid">
+              ${listToShow.map(makeVideoCardHtml).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = sectionsHtml || '<p style="color:var(--text-muted);">Không có video khớp bộ lọc hiện tại. Hãy chọn "Tất cả".</p>';
+    }
+
+    function renderLibrary() {
+      document.getElementById('libraryGrid').innerHTML = allLessons().map(makeVideoCardHtml).join('');
+    }
+
+    function setExploreLang(lang) {
+      state.exploreLang = lang;
+      ['expAllBtn', 'expEnBtn', 'expJaBtn'].forEach(id => document.getElementById(id).classList.remove('btn-dark'));
+      if (lang === 'all') document.getElementById('expAllBtn').classList.add('btn-dark');
+      if (lang === 'en') document.getElementById('expEnBtn').classList.add('btn-dark');
+      if (lang === 'ja') document.getElementById('expJaBtn').classList.add('btn-dark');
+      renderExplore();
+    }
+
+    function renderExplore() {
+      const list = allLessons().filter(v => state.exploreLang === 'all' || v.lang === state.exploreLang);
+      document.getElementById('exploreGrid').innerHTML = list.map(makeVideoCardHtml).join('');
+    }
+
+    function renderShorts() {
+      document.getElementById('shortsGrid').innerHTML = SHORTS_LIST.map(s => `
+        <div class="short-card" onclick="openShortInStudio('${s.id}')">
+          <div class="short-poster">
+            <span style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:999px; align-self:flex-start;">${s.tag}</span>
+            <div>
+              <div style="font-size:18px; font-weight:800; line-height:1.25; margin-bottom:6px;" class="${s.lang === 'ja' ? 'jp-text' : ''}">${s.title}</div>
+              <div style="font-size:12.5px; opacity:0.88;">${s.sub}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLessonInStudio(lessonId) {
+      state.currentLessonId = lessonId;
+      state.lineIdx = 0;
+      state.localVideoUrl = '';
+      populateVoices();
+      switchPage('studio');
+    }
+
+    function openShortInStudio(shortId) {
+      const sh = SHORTS_LIST.find(x => x.id === shortId);
+      if (!sh) return;
+      const tempId = 'short-lesson-' + sh.id;
+      if (!allLessons().some(x => x.id === tempId)) {
+        state.customVideos.push({
+          id: tempId,
+          title: `${sh.tag}: ${sh.title}`,
+          lang: sh.lang,
+          ytId: sh.ytId,
+          level: sh.lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
+          goal: 'Shadowing & Phát âm',
+          topics: ['Giao tiếp'],
+          shelves: [],
+          sentences: [
+            {
+              start: sh.start || 0,
+              end: (sh.start || 0) + 8,
+              text: sh.title,
+              vi: sh.sub,
+              words: sh.title.split(/\s+/).map(w => ({ w, ipa: '' }))
+            }
+          ]
+        });
+      }
+      openLessonInStudio(tempId);
+    }
+
+    function extractYtId(url) {
+      const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function createLessonFromHeroUrl() {
+      const raw = document.getElementById('heroYtUrl').value.trim();
+      const vid = extractYtId(raw);
+      if (!vid) {
+        alert('Vui lòng dán link YouTube hợp lệ.');
+        return;
+      }
+      const id = 'yt-' + Date.now();
+      state.customVideos.unshift({
+        id,
+        title: `Bài học YouTube (${vid})`,
+        lang: 'en',
+        ytId: vid,
+        level: 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: ['Truyền thông'],
+        shelves: ['Playlist'],
+        sentences: [
+          { start: 0, end: 8, text: 'Listen carefully and shadow each sentence.', vi: 'Nghe kỹ và luyện shadowing từng câu.', words: 'Listen carefully and shadow each sentence.'.split(' ').map(w => ({ w, ipa: '' })) }
+        ]
+      });
+      renderLibrary();
+      renderHomeShelves();
+      openLessonInStudio(id);
+    }
+
+    function handleLocalVideoUpload(file) {
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      const id = 'local-' + Date.now();
+      state.localVideoUrl = objUrl;
+      state.customVideos.unshift({
+        id,
+        title: `Video tải lên: ${file.name}`,
+        lang: 'en',
+        ytId: 'qsQqvqyhbW4',
+        localUrl: objUrl,
+        level: 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: ['Truyền thông'],
+        shelves: ['Playlist'],
+        sentences: [
+          { start: 0, end: 8, text: 'Practice shadowing with your uploaded video.', vi: 'Luyện shadowing cùng video bạn vừa tải lên.', words: 'Practice shadowing with your uploaded video.'.split(' ').map(w => ({ w, ipa: '' })) }
+        ]
+      });
+      renderLibrary();
+      openLessonInStudio(id);
+    }
+
+    function openAddVideoModal() {
+      document.getElementById('addVideoModal').style.display = 'flex';
+    }
+
+    function closeAddVideoModal() {
+      document.getElementById('addVideoModal').style.display = 'none';
+    }
+
+    function addVideoFromModal() {
+      const vid = extractYtId(document.getElementById('modalYtInput').value.trim());
+      if (!vid) {
+        alert('Link YouTube chưa đúng.');
+        return;
+      }
+      const title = document.getElementById('modalTitleInput').value.trim() || `Video (${vid})`;
+      const lang = document.getElementById('modalLangSelect').value;
+      const id = 'm-' + Date.now();
+      state.customVideos.unshift({
+        id,
+        title,
+        lang,
+        ytId: vid,
+        level: lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: [lang === 'ja' ? 'Tiếng Nhật cơ bản' : 'Giao tiếp'],
+        shelves: ['Playlist'],
+        sentences: [
+          { start: 0, end: 8, text: lang === 'ja' ? 'まいにち れんしゅう します。' : 'I practice every day.', vi: lang === 'ja' ? 'Tôi luyện tập mỗi ngày.' : 'Tôi luyện tập mỗi ngày.', words: [{ w: lang === 'ja' ? 'まいにち' : 'I', ipa: '' }, { w: lang === 'ja' ? 'れんしゅう' : 'practice', ipa: '' }, { w: lang === 'ja' ? 'します。' : 'every day.', ipa: '' }] }
+        ]
+      });
+      closeAddVideoModal();
+      renderLibrary();
+      renderHomeShelves();
+      openLessonInStudio(id);
+    }
+
+    // YouTube IFrame API cho phụ đề song song
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      state.ytReady = true;
+      mountStudioPlayer();
+    };
+
+    function mountStudioPlayer() {
+      const l = currentLesson();
+      const wrap = document.getElementById('studioPlayerWrap');
+      if (l.localUrl) {
+        wrap.innerHTML = `<video src="${l.localUrl}" controls playsinline></video>`;
+        return;
+      }
+      wrap.innerHTML = `<div id="ytStudioSlot"></div>`;
+      if (window.YT && window.YT.Player) {
+        state.ytPlayer = new YT.Player('ytStudioSlot', {
+          videoId: l.ytId,
+          playerVars: { rel: 0, playsinline: 1 },
+          events: {
+            onReady: () => {
+              state.ytReady = true;
+              startStudioSync();
+            }
+          }
+        });
+      } else {
+        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${l.ytId}?rel=0&playsinline=1" allowfullscreen></iframe>`;
+      }
+    }
+
+    function startStudioSync() {
+      if (state.syncInterval) clearInterval(state.syncInterval);
+      state.syncInterval = setInterval(() => {
+        if (!state.ytPlayer || typeof state.ytPlayer.getCurrentTime !== 'function') return;
+        const t = state.ytPlayer.getCurrentTime();
+        document.getElementById('studioClock').textContent = `⏱️ ${fmtTime(t)}`;
+        const follow = document.getElementById('syncFollowVideo');
+        if (!follow || !follow.checked) return;
+
+        const l = currentLesson();
+        const foundIdx = l.sentences.findIndex((s, i) => {
+          const nextS = l.sentences[i + 1] ? l.sentences[i + 1].start : (s.end || s.start + 8);
+          return t >= s.start && t < nextS;
+        });
+        if (foundIdx !== -1 && foundIdx !== state.lineIdx) {
+          state.lineIdx = foundIdx;
+          renderStudioSentence();
+          renderStudioRightPanel();
+        }
+      }, 300);
+    }
+
+    function jumpToLine(idx, play = true) {
+      const l = currentLesson();
+      if (idx < 0 || idx >= l.sentences.length) return;
+      state.lineIdx = idx;
+      const line = l.sentences[idx];
+      if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
+        state.ytPlayer.seekTo(line.start, true);
+        if (play && typeof state.ytPlayer.playVideo === 'function') state.ytPlayer.playVideo();
+      }
+      renderStudioSentence();
+      renderStudioRightPanel();
+    }
+
+    function prevStudioLine() {
+      const len = currentLesson().sentences.length;
+      jumpToLine((state.lineIdx - 1 + len) % len, false);
+    }
+
+    function nextStudioLine() {
+      const len = currentLesson().sentences.length;
+      jumpToLine((state.lineIdx + 1) % len, false);
+    }
+
+    function speakStudioLine(rate = 0.95) {
+      speak(currentLine().text, rate);
+    }
+
+    function renderStudio() {
+      document.getElementById('studioLessonTitle').textContent = currentLesson().title;
+      renderStudioSentence();
+      renderStudioRightPanel();
+    }
+
+    function renderStudioSentence() {
+      const line = currentLine();
+      document.getElementById('studioWordsWrap').innerHTML = line.words.map(tok => {
+        const clean = tok.w.replace(/[.,!?。、]/g, '');
+        return `
+          <div class="word-item" onclick="lookupCambridgeInline('${clean.replace(/'/g, "\\'")}')" title="Bấm tra từ kiểu Cambridge">
+            ${tok.ipa ? `<span class="word-ipa">${tok.ipa}</span>` : ''}
+            <span class="word-main">${tok.w}</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('studioViSub').textContent = line.vi || '';
+    }
+
+    function setStudioMode(mode) {
+      state.studioMode = mode;
+      renderStudioRightPanel();
+    }
+
+    function renderStudioRightPanel() {
+      const panel = document.getElementById('studioRightPanel');
+      const l = currentLesson();
+      const line = currentLine();
+
+      const modesHtml = `
+        <div class="mode-bar">
+          <button class="mode-pill ${state.studioMode === 'shadowing' ? 'active' : ''}" onclick="setStudioMode('shadowing')">🗣️ Shadowing</button>
+          <button class="mode-pill ${state.studioMode === 'pronunciation' ? 'active' : ''}" onclick="setStudioMode('pronunciation')">🎤 Phát âm</button>
+          <button class="mode-pill ${state.studioMode === 'listening' ? 'active' : ''}" onclick="setStudioMode('listening')">🎧 Luyện nghe</button>
+          <button class="mode-pill ${state.studioMode === 'quiz' ? 'active' : ''}" onclick="setStudioMode('quiz')">📝 Bài tập</button>
+        </div>
+      `;
+
+      const parallelHtml = `
+        <div style="font-size:12.5px; font-weight:800; margin-top:12px;">📜 Phụ đề song song video:</div>
+        <div class="lines-scroll">
+          ${l.sentences.map((item, i) => `
+            <div class="line-item ${i === state.lineIdx ? 'active' : ''}" onclick="jumpToLine(${i}, true)">
+              <span style="font-size:11px; font-weight:800; color:var(--primary-dark); min-width:34px;">${fmtTime(item.start)}</span>
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">${item.text}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${item.vi || ''}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (state.studioMode === 'shadowing') {
+        panel.innerHTML = `
+          ${modesHtml}
+          <div style="background:#faf5f8; border:1px solid #f3c6d5; border-radius:14px; padding:12px;">
+            <div style="font-size:11.5px; font-weight:800; color:#9d174d;">CÂU ĐANG SHADOWING</div>
+            <div style="font-size:19px; font-weight:800; margin-top:4px;">${line.text}</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:3px;">${line.vi || ''}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button class="btn btn-primary" onclick="jumpToLine(state.lineIdx, true)">▶ Phát cùng video</button>
+              <button class="btn btn-rose" onclick="speakStudioLine(0.95)">🎙️ Giọng nữ Google</button>
+            </div>
+          </div>
+          ${parallelHtml}
+        `;
+        return;
+      }
+
+      if (state.studioMode === 'pronunciation') {
+        const sc = state.scores;
+        const fmt = n => Number(n || 0).toFixed(1);
+        panel.innerHTML = `
+          ${modesHtml}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:800; color:var(--text-muted);">CÂU HIỆN TẠI</span>
+            <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="state.repeatLoop = !state.repeatLoop; renderStudioRightPanel();">
+              ${state.repeatLoop ? '🔁 Lặp lại: BẬT' : '1️⃣ Phát 1 lần song song'}
+            </button>
+          </div>
+          <div style="font-size:19px; font-weight:800; margin-bottom:10px;">${line.text}</div>
+          <div style="display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px;">
+            <button class="btn" style="justify-content:center;" onclick="jumpToLine(state.lineIdx, true); if(state.repeatLoop) speakStudioLine(0.92);">▶ Phát lại</button>
+            <button class="btn btn-primary" style="justify-content:center;" onclick="checkPronunciationMic()">🎤 Kiểm tra phát âm</button>
+            <button class="btn" style="justify-content:center;" onclick="nextStudioLine()">Tiếp ›</button>
+          </div>
+          <div class="score-grid">
+            <div class="score-card"><div style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Độ chính xác</div><div class="score-num ${sc.accuracy >= 80 ? 'good' : ''}">${fmt(sc.accuracy)}</div></div>
+            <div class="score-card"><div style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Độ trôi chảy</div><div class="score-num ${sc.fluency >= 80 ? 'good' : ''}">${fmt(sc.fluency)}</div></div>
+            <div class="score-card"><div style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Độ hoàn thiện</div><div class="score-num ${sc.completeness >= 80 ? 'good' : ''}">${fmt(sc.completeness)}</div></div>
+            <div class="score-card"><div style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Điểm trung bình</div><div class="score-num ${sc.overall >= 80 ? 'good' : ''}">${fmt(sc.overall)}</div></div>
+          </div>
+          ${sc.note ? `<div style="background:#fdf2f6; border:1px solid #f3c6d5; border-radius:12px; padding:10px; font-size:13px;"><b>Bạn đọc:</b> "${sc.spoken}"<br/><b>Gợi ý sửa:</b> ${sc.note}</div>` : ''}
+        `;
+        return;
+      }
+
+      if (state.studioMode === 'listening') {
+        panel.innerHTML = `
+          ${modesHtml}
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Nghe câu hiện tại và gõ lại:</div>
+          <input type="text" class="input-box" id="dictationBox" style="width:100%; margin-bottom:8px;" placeholder="Gõ câu bạn nghe được..." />
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="gradeDictationBox()">Chấm</button>
+            <button class="btn" onclick="document.getElementById('dictationBox').value='${line.text.replace(/'/g, "\\'")}'">Hiện đáp án</button>
+          </div>
+          <div id="dictationFeedback" style="margin-top:8px; font-size:13.5px; font-weight:700;"></div>
+          ${parallelHtml}
+        `;
+        return;
+      }
+
+      panel.innerHTML = `
+        ${modesHtml}
+        <div style="font-size:14.5px; font-weight:800; margin-bottom:8px;">Câu này mang ý nghĩa gì trong ngữ cảnh?</div>
+        <div style="font-size:14px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">${line.vi || 'Luyện đọc hiểu ngữ cảnh câu.'}</div>
+        ${parallelHtml}
+      `;
+    }
+
+    function checkPronunciationMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Trình duyệt hiện tại không hỗ trợ nhận diện giọng nói.');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = currentLesson().lang === 'ja' ? 'ja-JP' : 'en-US';
+      rec.onresult = e => {
+        const spoken = e.results[0][0].transcript || '';
+        const clean = s => s.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim().split(/\s+/).filter(Boolean);
+        const targetArr = clean(currentLine().text);
+        const spokenArr = clean(spoken);
+        const hit = targetArr.filter(w => spokenArr.includes(w));
+        const miss = targetArr.filter(w => !spokenArr.includes(w));
+
+        const accuracy = targetArr.length ? Math.round((hit.length / targetArr.length) * 1000) / 10 : 0;
+        const completeness = targetArr.length ? Math.min(100, Math.round((spokenArr.length / targetArr.length) * 1000) / 10) : 0;
+        const fluency = spokenArr.length ? Math.round(((accuracy + completeness) / 2) * 10) / 10 : 0;
+        const overall = Math.round(((accuracy + fluency + completeness) / 3) * 10) / 10;
+
+        state.scores = {
+          accuracy,
+          fluency,
+          completeness,
+          overall,
+          spoken,
+          note: miss.length ? `Cần đọc rõ hơn các từ: ${miss.join(', ')}.` : 'Phát âm rất tốt!'
+        };
+        renderStudioRightPanel();
+      };
+      rec.start();
+    }
+
+    function gradeDictationBox() {
+      const a = currentLine().text.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim();
+      const b = (document.getElementById('dictationBox').value || '').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim();
+      document.getElementById('dictationFeedback').innerHTML = a === b
+        ? '<span style="color:var(--primary-dark);">✅ Chính xác!</span>'
+        : `<span style="color:#dc2626;">Đáp án chuẩn: "${currentLine().text}"</span>`;
+    }
+
+    function lookupCambridgeInline(word) {
+      const box = document.getElementById('studioCambridgeBox');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:17px; color:#1e3a8a;">${word}</b>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary" style="padding:4px 10px; font-size:12px;" onclick="speak('${word.replace(/'/g, "\\'")}', 0.92)">🔊 Đọc</button>
+            <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="document.getElementById('studioCambridgeBox').style.display='none'">✕</button>
+          </div>
+        </div>
+        <div style="font-size:13px; margin-top:4px;"><b>Ngữ cảnh câu:</b> <i>"${currentLine().text}"</i></div>
+      `;
+    }
+
+    function switchKana(set) {
+      state.kanaSet = set;
+      document.getElementById('kBtnHira').classList.toggle('btn-dark', set === 'hiragana');
+      document.getElementById('kBtnKata').classList.toggle('btn-dark', set === 'katakana');
+      renderKanaGrid();
+    }
+
+    function renderKanaGrid() {
+      const arr = state.kanaSet === 'hiragana' ? HIRAGANA : KATAKANA;
+      document.getElementById('kanaGrid').innerHTML = arr.map(([ch, rom]) => `
+        <div class="kana-tile" onclick="speak('${ch}', 0.88, 'ja-JP')">
+          <div style="font-size:24px; font-weight:700;" class="jp-text">${ch}</div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--primary-dark);">${rom}</div>
+        </div>
+      `).join('');
+    }
+
+    function runAiChat() {
+      const inp = document.getElementById('aiPromptInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      const box = document.getElementById('aiMessages');
+      box.innerHTML += `<div style="text-align:right; margin-bottom:6px;"><span style="background:var(--primary); color:#fff; padding:6px 11px; border-radius:12px; display:inline-block;">${txt}</span></div>`;
+      const reply = `Great! "${txt}" — try saying it with natural stress and clear ending sounds.`;
+      box.innerHTML += `<div style="margin-bottom:6px;"><span style="background:#fff; border:1px solid var(--border); padding:6px 11px; border-radius:12px; display:inline-block;">${reply}</span></div>`;
+      box.scrollTop = box.scrollHeight;
+      speak(reply, 0.96, 'en-US');
+    }
+
+    function runGrammarCheck() {
+      const s = document.getElementById('grammarTextInput').value.trim();
+      if (!s) return;
+      document.getElementById('grammarOutput').innerHTML = `
+        <div class="cambridge-box"><b>Kiểm tra câu:</b> "${s}" — Hãy chú ý chia động từ theo chủ ngữ, giới từ/trợ từ và đọc to thành tiếng để kiểm tra độ mượt.</div>
+      `;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    populateVoices();
+    renderTopicChips();
+    renderHomeShelves();
+    renderLibrary();
+    renderExplore();
+    renderShorts();
+    renderKanaGrid();
+  </script>
+</body>
+</html>
