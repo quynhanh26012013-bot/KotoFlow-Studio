@@ -215,7 +215,6 @@
       display: block;
     }
 
-    /* Khối "Biến mọi video yêu thích thành bài học" */
     .transform-banner {
       background: linear-gradient(135deg, #ffffff 0%, #fff4f8 100%);
       border: 1px solid var(--line);
@@ -223,7 +222,7 @@
       padding: 26px;
       box-shadow: var(--shadow-soft);
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.8fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.95fr);
       gap: 22px;
       align-items: center;
       margin-bottom: 22px;
@@ -265,30 +264,68 @@
       margin-bottom: 14px;
     }
 
-    .blank-image-frame {
+    /* Khung slideshow 4:3 */
+    .slide-stage-4x3 {
+      position: relative;
       width: 100%;
-      min-height: 190px;
+      aspect-ratio: 4 / 3;
       border-radius: var(--r-lg);
-      border: 2px dashed #e2bfd0;
-      background: rgba(255, 255, 255, 0.75);
+      overflow: hidden;
+      border: 1.5px solid var(--rose-border);
+      background: #f6f4f7;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slide-track {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      gap: 4px;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .blank-image-frame .kicker {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--rose-deep);
+    .slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
     }
 
-    .blank-image-frame .hint {
-      font-size: 12px;
-      color: var(--text-sub);
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+      background: rgba(20, 20, 22, 0.35);
+      padding: 5px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slide-dot.active {
+      width: 20px;
+      background: #ffffff;
     }
 
     .filter-bar {
@@ -464,7 +501,6 @@
       justify-content: space-between;
     }
 
-    /* Studio */
     .studio-split {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(365px, 1fr);
@@ -713,9 +749,10 @@
           </div>
         </div>
 
-        <div class="blank-image-frame" id="customVisualSlot">
-          <div class="kicker">[ KHUNG HÌNH ẢNH — ĐỂ TRỐNG ]</div>
-          <div class="hint">Chừa sẵn để bạn tự tạo / chèn hình ảnh của riêng mình</div>
+        <!-- KHUNG 4:3 LƯỚT ẢNH TỰ ĐỘNG -->
+        <div class="slide-stage-4x3" id="heroSlideStage" onmouseenter="pauseSlideTimer()" onmouseleave="resumeSlideTimer()">
+          <div class="slide-track" id="heroSlideTrack"></div>
+          <div class="slide-dots" id="heroSlideDots"></div>
         </div>
       </div>
 
@@ -878,6 +915,13 @@
   </div>
 
   <script>
+    const SLIDE_IMAGES = [
+      { src: './image_23e086.png', alt: 'Ảnh 1', pos: 'center 25%' },
+      { src: './image_23e710.jpg', alt: 'Ảnh 2', pos: 'center 18%' },
+      { src: './image_23e822.jpg', alt: 'Ảnh 3', pos: 'center 20%' }
+    ];
+    const SLIDE_INTERVAL_MS = 3200;
+
     const TOPIC_LIST = ['Tất cả', 'Mới bắt đầu', 'Tin tức', 'Truyền thông', 'Âm nhạc & Pop', 'Giao tiếp', 'Tiếng Nhật cơ bản'];
 
     const LESSONS = [
@@ -907,4 +951,662 @@
         topics: ['Truyền thông', 'Giao tiếp'],
         shelves: ['B1 Trung cấp', 'Podcast'],
         cues: [
-          { start: 10, end: 18, en: 'You just
+          { start: 10, end: 18, en: 'You just need to make your plan better.', vi: 'Bạn chỉ cần làm cho kế hoạch của mình tốt hơn.', tokens: [{ w: 'You', ipa: 'juː' }, { w: 'just', ipa: 'dʒʌst' }, { w: 'need', ipa: 'niːd' }, { w: 'make', ipa: 'meɪk' }, { w: 'your', ipa: 'jɔːr' }, { w: 'plan', ipa: 'plæn' }, { w: 'better.', ipa: 'ˈbetər' }] },
+          { start: 18, end: 27, en: 'Am I learning something new every day?', vi: 'Mỗi ngày mình có học thêm điều gì mới không?', tokens: [{ w: 'Am', ipa: 'æm' }, { w: 'I', ipa: 'aɪ' }, { w: 'learning', ipa: 'ˈlɜːnɪŋ' }, { w: 'something', ipa: 'ˈsʌmθɪŋ' }, { w: 'new', ipa: 'njuː' }, { w: 'every', ipa: 'ˈev.ri' }, { w: 'day?', ipa: 'deɪ' }] }
+        ]
+      },
+      {
+        id: 'media-trends-b2',
+        title: 'Tech & Media Trends for Gen Z',
+        lang: 'en',
+        ytId: 'hnp1pt8biR0',
+        level: 'B2 / N4',
+        goal: 'Nghe & Từ vựng',
+        topics: ['Tin tức', 'Truyền thông'],
+        shelves: ['Podcast', 'Đang thịnh hành'],
+        cues: [
+          { start: 5, end: 14, en: 'Creative tools help young learners study faster.', vi: 'Công cụ sáng tạo giúp người học trẻ tiếp thu nhanh hơn.', tokens: [{ w: 'Creative', ipa: 'kriˈeɪ.tɪv' }, { w: 'tools', ipa: 'tuːlz' }, { w: 'help', ipa: 'help' }, { w: 'young', ipa: 'jʌŋ' }, { w: 'learners', ipa: 'ˈlɜː.nəz' }, { w: 'study', ipa: 'ˈstʌd.i' }, { w: 'faster.', ipa: 'ˈfɑː.stər' }] }
+        ]
+      },
+      {
+        id: 'jp-zero-intro',
+        title: 'Tiếng Nhật từ số 0: Chào hỏi & Giới thiệu',
+        lang: 'ja',
+        ytId: '8plW2_5L1sI',
+        level: 'Beginner / N5',
+        goal: 'Giao tiếp & Văn hóa',
+        topics: ['Mới bắt đầu', 'Tiếng Nhật cơ bản', 'Giao tiếp'],
+        shelves: ['Playlist', 'Mới bắt đầu'],
+        cues: [
+          { start: 0, end: 8, en: 'はじめまして。わたしは けんじ です。', vi: 'Rất vui được làm quen. Tôi là Kenji.', tokens: [{ w: 'はじめまして。', ipa: 'hajimemashite' }, { w: 'わたしは', ipa: 'watashi wa' }, { w: 'けんじ', ipa: 'Kenji' }, { w: 'です。', ipa: 'desu' }] },
+          { start: 8, end: 18, en: 'にほんごを まいにち べんきょう します。', vi: 'Tôi học tiếng Nhật mỗi ngày.', tokens: [{ w: 'にほんごを', ipa: 'nihongo o' }, { w: 'まいにち', ipa: 'mainichi' }, { w: 'べんきょう', ipa: 'benkyō' }, { w: 'します。', ipa: 'shimasu' }] }
+        ]
+      }
+    ];
+
+    const SHORTS = [
+      { id: 'sh1', lang: 'en', badge: 'EN SHORT', title: 'Zero drama, pure glow.', vi: 'Không drama, chỉ tỏa sáng.', ytId: 'qsQqvqyhbW4', start: 36 },
+      { id: 'sh2', lang: 'en', badge: 'EN SHORT', title: 'Stay consistent every day.', vi: 'Duy trì đều đặn mỗi ngày.', ytId: 'aircAruvnKk', start: 18 },
+      { id: 'sh3', lang: 'ja', badge: 'JA SHORT · N5', title: 'きょうは いい てんき です ね', vi: 'Kyō wa ii tenki desu ne · Hôm nay trời đẹp nhỉ.', ytId: '8plW2_5L1sI', start: 16 },
+      { id: 'sh4', lang: 'ja', badge: 'JA SHORT · N5', title: 'まいにち れんしゅう します', vi: 'Mainichi renshū shimasu · Luyện tập mỗi ngày.', ytId: '8plW2_5L1sI', start: 8 }
+    ];
+
+    const HIRA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
+    const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
+
+    const app = {
+      slideIdx: 0,
+      slideTimer: null,
+      topic: 'Tất cả',
+      langFilter: 'all',
+      lessonId: 'jennie-mantra',
+      cueIdx: 0,
+      mode: 'shadowing',
+      loop: false,
+      voice: '',
+      customLessons: [],
+      kanaMode: 'hiragana',
+      scores: { accuracy: 0, fluency: 0, completeness: 0, overall: 0, heard: '', tip: '' },
+      player: null,
+      ticker: null
+    };
+
+    function mountSlideshow() {
+      const track = document.getElementById('heroSlideTrack');
+      const dots = document.getElementById('heroSlideDots');
+      if (!track || !dots) return;
+
+      track.innerHTML = SLIDE_IMAGES.map(item => `
+        <div class="slide-item">
+          <img src="${item.src}" alt="${item.alt}" style="object-position:${item.pos || 'center'};" />
+        </div>
+      `).join('');
+
+      dots.innerHTML = SLIDE_IMAGES.map((_, idx) => `
+        <button class="slide-dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" aria-label="Ảnh ${idx + 1}"></button>
+      `).join('');
+
+      goToSlide(0);
+      resumeSlideTimer();
+    }
+
+    function goToSlide(idx) {
+      app.slideIdx = (idx + SLIDE_IMAGES.length) % SLIDE_IMAGES.length;
+      const track = document.getElementById('heroSlideTrack');
+      if (track) {
+        track.style.transform = `translateX(-${app.slideIdx * 100}%)`;
+      }
+      document.querySelectorAll('#heroSlideDots .slide-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === app.slideIdx);
+      });
+    }
+
+    function resumeSlideTimer() {
+      pauseSlideTimer();
+      app.slideTimer = setInterval(() => {
+        goToSlide(app.slideIdx + 1);
+      }, SLIDE_INTERVAL_MS);
+    }
+
+    function pauseSlideTimer() {
+      if (app.slideTimer) {
+        clearInterval(app.slideTimer);
+        app.slideTimer = null;
+      }
+    }
+
+    function poolLessons() {
+      return [...LESSONS, ...app.customLessons];
+    }
+
+    function activeLesson() {
+      return poolLessons().find(x => x.id === app.lessonId) || LESSONS[0];
+    }
+
+    function activeCue() {
+      const l = activeLesson();
+      return l.cues[app.cueIdx] || l.cues[0];
+    }
+
+    function clockText(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function loadVoices() {
+      const sel = document.getElementById('voicePicker');
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const prefix = activeLesson().lang === 'ja' ? 'ja' : 'en';
+      const match = all.filter(v => v.lang.toLowerCase().startsWith(prefix));
+      const list = (match.length ? match : all).sort((a, b) => {
+        const score = v => (v.name.toLowerCase().includes('google') ? 100 : 0) + (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('aria') || v.name.toLowerCase().includes('nanami') ? 40 : 0);
+        return score(b) - score(a);
+      });
+      sel.innerHTML = list.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+      if (list[0]) {
+        app.voice = list[0].name;
+        sel.value = list[0].name;
+      }
+    }
+
+    function say(text, rate = 0.96, langOverride = null) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = langOverride || (activeLesson().lang === 'ja' ? 'ja-JP' : 'en-US');
+      u.rate = rate;
+      u.pitch = 1.08;
+      const found = (window.speechSynthesis.getVoices() || []).find(v => v.name === app.voice);
+      if (found) u.voice = found;
+      window.speechSynthesis.speak(u);
+    }
+
+    function previewVoice() {
+      if (activeLesson().lang === 'ja') {
+        say('こんにちは！グーグルの おんなのこ ごえ で れんしゅう しましょう。', 0.96, 'ja-JP');
+      } else {
+        say('Hi there! Ready to practice with a clear Google female voice?', 0.98, 'en-US');
+      }
+    }
+
+    function goView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      document.getElementById(`view-${id}`).classList.add('active');
+      const pill = document.getElementById(`nav-${id}`);
+      if (pill) pill.classList.add('active');
+      if (id === 'studio') {
+        mountPlayer();
+        paintStudio();
+      }
+    }
+
+    function paintTopics() {
+      document.getElementById('topicChips').innerHTML = TOPIC_LIST.map(t => `
+        <button class="chip ${app.topic === t ? 'active' : ''}" onclick="app.topic='${t.replace(/'/g, "\\'")}'; paintTopics(); paintHomeShelves();">${t}</button>
+      `).join('');
+    }
+
+    function cardTemplate(item) {
+      const thumb = `https://img.youtube.com/vi/${item.ytId}/hqdefault.jpg`;
+      return `
+        <div class="media-card" onclick="launchLesson('${item.id}')">
+          <div class="poster-16x9">
+            <img src="${thumb}" alt="${item.title}" />
+            <span class="tag-chip">${item.lang === 'ja' ? '🇯🇵 JA' : '🇺🇸 EN'} · ${item.level}</span>
+          </div>
+          <div class="media-body">
+            <div class="media-title">${item.title}</div>
+            <div class="media-foot">
+              <span>${(item.topics || [])[0] || 'Video'}</span>
+              <span>Học ngay →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function paintHomeShelves() {
+      const lv = document.getElementById('pickLevel').value;
+      const gl = document.getElementById('pickGoal').value;
+      const filtered = poolLessons().filter(v => {
+        const okLv = lv === 'all' || v.level === lv;
+        const okGl = gl === 'all' || v.goal === gl;
+        const okTp = app.topic === 'Tất cả' || (v.topics || []).includes(app.topic);
+        return okLv && okGl && okTp;
+      });
+
+      const shelves = ['Đang thịnh hành', 'Playlist', 'B1 Trung cấp', 'Podcast', 'Mới bắt đầu'];
+      const html = shelves.map(name => {
+        const group = filtered.filter(v => (v.shelves || []).includes(name));
+        const rows = group.length ? group : (name === 'Đang thịnh hành' ? filtered : []);
+        if (!rows.length) return '';
+        return `
+          <div class="shelf">
+            <div class="shelf-top">
+              <h2 class="shelf-heading">${name}</h2>
+              <span class="shelf-count">${rows.length} bài học</span>
+            </div>
+            <div class="grid-cards">${rows.map(cardTemplate).join('')}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('homeShelves').innerHTML = html || '<p style="color:var(--text-sub);">Chưa có video khớp bộ lọc hiện tại.</p>';
+    }
+
+    function paintLibrary() {
+      document.getElementById('libraryList').innerHTML = poolLessons().map(cardTemplate).join('');
+    }
+
+    function pickExploreLang(lang) {
+      app.langFilter = lang;
+      ['langAllBtn', 'langEnBtn', 'langJaBtn'].forEach(id => document.getElementById(id).classList.remove('btn-charcoal'));
+      if (lang === 'all') document.getElementById('langAllBtn').classList.add('btn-charcoal');
+      if (lang === 'en') document.getElementById('langEnBtn').classList.add('btn-charcoal');
+      if (lang === 'ja') document.getElementById('langJaBtn').classList.add('btn-charcoal');
+      paintExplore();
+    }
+
+    function paintExplore() {
+      const list = poolLessons().filter(v => app.langFilter === 'all' || v.lang === app.langFilter);
+      document.getElementById('exploreList').innerHTML = list.map(cardTemplate).join('');
+    }
+
+    function paintShorts() {
+      document.getElementById('shortsList').innerHTML = SHORTS.map(s => `
+        <div class="short-tile" onclick="launchShort('${s.id}')">
+          <div class="short-art">
+            <span style="font-size:11px; font-weight:800; background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:999px; align-self:flex-start;">${s.badge}</span>
+            <div>
+              <div style="font-size:18px; font-weight:800; line-height:1.25; margin-bottom:6px;" class="${s.lang === 'ja' ? 'jp-font' : ''}">${s.title}</div>
+              <div style="font-size:12.5px; opacity:0.88;">${s.vi}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function launchLesson(id) {
+      app.lessonId = id;
+      app.cueIdx = 0;
+      loadVoices();
+      goView('studio');
+    }
+
+    function launchShort(shortId) {
+      const s = SHORTS.find(x => x.id === shortId);
+      if (!s) return;
+      const id = 'short-' + s.id;
+      if (!poolLessons().some(x => x.id === id)) {
+        app.customLessons.push({
+          id,
+          title: `${s.badge}: ${s.title}`,
+          lang: s.lang,
+          ytId: s.ytId,
+          level: s.lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
+          goal: 'Shadowing & Phát âm',
+          topics: ['Giao tiếp'],
+          shelves: [],
+          cues: [{ start: s.start || 0, end: (s.start || 0) + 8, en: s.title, vi: s.vi, tokens: s.title.split(/\s+/).map(w => ({ w, ipa: '' })) }]
+        });
+      }
+      launchLesson(id);
+    }
+
+    function parseYouTubeId(url) {
+      const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function createFromHomeLink() {
+      const id = parseYouTubeId(document.getElementById('homeYtInput').value.trim());
+      if (!id) {
+        alert('Vui lòng dán link YouTube hợp lệ.');
+        return;
+      }
+      const key = 'custom-' + Date.now();
+      app.customLessons.unshift({
+        id: key,
+        title: `Bài học YouTube (${id})`,
+        lang: 'en',
+        ytId: id,
+        level: 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: ['Truyền thông'],
+        shelves: ['Playlist'],
+        cues: [{ start: 0, end: 8, en: 'Listen closely and shadow each phrase.', vi: 'Nghe kỹ và luyện shadowing từng cụm.', tokens: 'Listen closely and shadow each phrase.'.split(' ').map(w => ({ w, ipa: '' })) }]
+      });
+      paintLibrary();
+      paintHomeShelves();
+      launchLesson(key);
+    }
+
+    function createFromLocalFile(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const key = 'local-' + Date.now();
+      app.customLessons.unshift({
+        id: key,
+        title: `Video tải lên: ${file.name}`,
+        lang: 'en',
+        ytId: 'qsQqvqyhbW4',
+        localSrc: url,
+        level: 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: ['Truyền thông'],
+        shelves: ['Playlist'],
+        cues: [{ start: 0, end: 8, en: 'Shadow along with your uploaded video.', vi: 'Luyện shadowing cùng video vừa tải lên.', tokens: 'Shadow along with your uploaded video.'.split(' ').map(w => ({ w, ipa: '' })) }]
+      });
+      paintLibrary();
+      launchLesson(key);
+    }
+
+    function toggleAddModal(open) {
+      document.getElementById('addModal').style.display = open ? 'flex' : 'none';
+    }
+
+    function saveFromModal() {
+      const ytId = parseYouTubeId(document.getElementById('modalLink').value.trim());
+      if (!ytId) {
+        alert('Link YouTube chưa hợp lệ.');
+        return;
+      }
+      const title = document.getElementById('modalName').value.trim() || `Video (${ytId})`;
+      const lang = document.getElementById('modalLang').value;
+      const key = 'mod-' + Date.now();
+      app.customLessons.unshift({
+        id: key,
+        title,
+        lang,
+        ytId,
+        level: lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
+        goal: 'Shadowing & Phát âm',
+        topics: [lang === 'ja' ? 'Tiếng Nhật cơ bản' : 'Giao tiếp'],
+        shelves: ['Playlist'],
+        cues: [{ start: 0, end: 8, en: lang === 'ja' ? 'まいにち れんしゅう します。' : 'I practice every day.', vi: 'Tôi luyện tập mỗi ngày.', tokens: [{ w: lang === 'ja' ? 'まいにち' : 'I', ipa: '' }, { w: lang === 'ja' ? 'れんしゅう' : 'practice', ipa: '' }, { w: lang === 'ja' ? 'します。' : 'every day.', ipa: '' }] }]
+      });
+      toggleAddModal(false);
+      paintLibrary();
+      paintHomeShelves();
+      launchLesson(key);
+    }
+
+    const ytTag = document.createElement('script');
+    ytTag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytTag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      mountPlayer();
+    };
+
+    function mountPlayer() {
+      const l = activeLesson();
+      const box = document.getElementById('studioStage');
+      if (l.localSrc) {
+        box.innerHTML = `<video src="${l.localSrc}" controls playsinline></video>`;
+        return;
+      }
+      box.innerHTML = `<div id="ytHost"></div>`;
+      if (window.YT && window.YT.Player) {
+        app.player = new YT.Player('ytHost', {
+          videoId: l.ytId,
+          playerVars: { rel: 0, playsinline: 1 },
+          events: { onReady: runSyncLoop }
+        });
+      } else {
+        box.innerHTML = `<iframe src="https://www.youtube.com/embed/${l.ytId}?rel=0&playsinline=1" allowfullscreen></iframe>`;
+      }
+    }
+
+    function runSyncLoop() {
+      if (app.ticker) clearInterval(app.ticker);
+      app.ticker = setInterval(() => {
+        if (!app.player || typeof app.player.getCurrentTime !== 'function') return;
+        const t = app.player.getCurrentTime();
+        document.getElementById('studioTimer').textContent = `⏱️ ${clockText(t)}`;
+        const follow = document.getElementById('autoFollowCue');
+        if (!follow || !follow.checked) return;
+        const l = activeLesson();
+        const idx = l.cues.findIndex((c, i) => {
+          const next = l.cues[i + 1] ? l.cues[i + 1].start : (c.end || c.start + 8);
+          return t >= c.start && t < next;
+        });
+        if (idx !== -1 && idx !== app.cueIdx) {
+          app.cueIdx = idx;
+          paintCueLine();
+          paintWorkbench();
+        }
+      }, 300);
+    }
+
+    function jumpCue(idx, play = true) {
+      const l = activeLesson();
+      if (idx < 0 || idx >= l.cues.length) return;
+      app.cueIdx = idx;
+      const c = l.cues[idx];
+      if (app.player && typeof app.player.seekTo === 'function') {
+        app.player.seekTo(c.start, true);
+        if (play && typeof app.player.playVideo === 'function') app.player.playVideo();
+      }
+      paintCueLine();
+      paintWorkbench();
+    }
+
+    function stepCue(delta) {
+      const len = activeLesson().cues.length;
+      jumpCue((app.cueIdx + delta + len) % len, false);
+    }
+
+    function sayCurrentCue(rate = 0.95) {
+      say(activeCue().en, rate);
+    }
+
+    function paintStudio() {
+      document.getElementById('studioTitle').textContent = activeLesson().title;
+      paintCueLine();
+      paintWorkbench();
+    }
+
+    function paintCueLine() {
+      const c = activeCue();
+      document.getElementById('studioTokens').innerHTML = c.tokens.map(t => {
+        const clean = t.w.replace(/[.,!?。、]/g, '');
+        return `
+          <div class="token-btn" onclick="openCambridge('${clean.replace(/'/g, "\\'")}')" title="Tra từ kiểu Cambridge">
+            ${t.ipa ? `<span class="token-ipa">${t.ipa}</span>` : ''}
+            <span class="token-word">${t.w}</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('studioViLine').textContent = c.vi || '';
+    }
+
+    function paintWorkbench() {
+      const box = document.getElementById('studioWorkbench');
+      const l = activeLesson();
+      const c = activeCue();
+
+      const bar = `
+        <div class="mode-pills">
+          <button class="mode-btn ${app.mode === 'shadowing' ? 'active' : ''}" onclick="app.mode='shadowing'; paintWorkbench();">🗣️ Shadowing</button>
+          <button class="mode-btn ${app.mode === 'pronunciation' ? 'active' : ''}" onclick="app.mode='pronunciation'; paintWorkbench();">🎤 Phát âm</button>
+          <button class="mode-btn ${app.mode === 'listening' ? 'active' : ''}" onclick="app.mode='listening'; paintWorkbench();">🎧 Luyện nghe</button>
+          <button class="mode-btn ${app.mode === 'quiz' ? 'active' : ''}" onclick="app.mode='quiz'; paintWorkbench();">📝 Bài tập</button>
+        </div>
+      `;
+
+      const listHtml = `
+        <div style="font-size:12.5px; font-weight:800; margin-top:12px;">📜 Phụ đề song song video:</div>
+        <div class="cue-list">
+          ${l.cues.map((row, i) => `
+            <div class="cue-row ${i === app.cueIdx ? 'active' : ''}" onclick="jumpCue(${i}, true)">
+              <span style="font-size:11px; font-weight:800; color:var(--mint-deep); min-width:34px;">${clockText(row.start)}</span>
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">${row.en}</div>
+                <div style="font-size:12px; color:var(--text-sub);">${row.vi || ''}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (app.mode === 'shadowing') {
+        box.innerHTML = `
+          ${bar}
+          <div style="background:var(--bg-blush); border:1px solid var(--rose-border); border-radius:14px; padding:12px;">
+            <div style="font-size:11.5px; font-weight:800; color:var(--rose-deep);">CÂU ĐANG SHADOWING</div>
+            <div style="font-size:19px; font-weight:800; margin-top:4px;">${c.en}</div>
+            <div style="font-size:13px; color:var(--text-sub); margin-top:3px;">${c.vi || ''}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button class="btn btn-mint" onclick="jumpCue(app.cueIdx, true)">▶ Phát cùng video</button>
+              <button class="btn btn-rose" onclick="sayCurrentCue(0.95)">🎙️ Giọng nữ Google</button>
+            </div>
+          </div>
+          ${listHtml}
+        `;
+        return;
+      }
+
+      if (app.mode === 'pronunciation') {
+        const s = app.scores;
+        const f = n => Number(n || 0).toFixed(1);
+        box.innerHTML = `
+          ${bar}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:800; color:var(--text-sub);">CÂU HIỆN TẠI</span>
+            <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="app.loop=!app.loop; paintWorkbench();">
+              ${app.loop ? '🔁 Lặp lại: BẬT' : '1️⃣ Phát 1 lần song song'}
+            </button>
+          </div>
+          <div style="font-size:19px; font-weight:800; margin-bottom:10px;">${c.en}</div>
+          <div style="display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px;">
+            <button class="btn" style="justify-content:center;" onclick="jumpCue(app.cueIdx, true); if(app.loop) sayCurrentCue(0.92);">▶ Phát lại</button>
+            <button class="btn btn-mint" style="justify-content:center;" onclick="scoreSpeech()">🎤 Kiểm tra phát âm</button>
+            <button class="btn" style="justify-content:center;" onclick="stepCue(1)">Tiếp ›</button>
+          </div>
+          <div class="metrics-4">
+            <div class="metric-box"><div style="font-size:12.5px; font-weight:700; color:var(--text-sub);">Độ chính xác</div><div class="metric-val ${s.accuracy >= 80 ? 'pass' : ''}">${f(s.accuracy)}</div></div>
+            <div class="metric-box"><div style="font-size:12.5px; font-weight:700; color:var(--text-sub);">Độ trôi chảy</div><div class="metric-val ${s.fluency >= 80 ? 'pass' : ''}">${f(s.fluency)}</div></div>
+            <div class="metric-box"><div style="font-size:12.5px; font-weight:700; color:var(--text-sub);">Độ hoàn thiện</div><div class="metric-val ${s.completeness >= 80 ? 'pass' : ''}">${f(s.completeness)}</div></div>
+            <div class="metric-box"><div style="font-size:12.5px; font-weight:700; color:var(--text-sub);">Điểm trung bình</div><div class="metric-val ${s.overall >= 80 ? 'pass' : ''}">${f(s.overall)}</div></div>
+          </div>
+          ${s.tip ? `<div style="background:var(--bg-blush); border:1px solid var(--rose-border); border-radius:12px; padding:10px; font-size:13px;"><b>Bạn đọc:</b> "${s.heard}"<br/><b>Gợi ý sửa:</b> ${s.tip}</div>` : ''}
+        `;
+        return;
+      }
+
+      if (app.mode === 'listening') {
+        box.innerHTML = `
+          ${bar}
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Nghe câu hiện tại và gõ lại:</div>
+          <input type="text" class="field" id="dictInput" style="width:100%; margin-bottom:8px;" placeholder="Gõ câu bạn nghe được..." />
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-mint" onclick="checkDictation()">Chấm</button>
+            <button class="btn" onclick="document.getElementById('dictInput').value='${c.en.replace(/'/g, "\\'")}'">Hiện đáp án</button>
+          </div>
+          <div id="dictMsg" style="margin-top:8px; font-size:13.5px; font-weight:700;"></div>
+          ${listHtml}
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        ${bar}
+        <div style="font-size:14.5px; font-weight:800; margin-bottom:8px;">Ý nghĩa câu trong ngữ cảnh:</div>
+        <div style="font-size:14px; background:#faf9fb; padding:12px; border-radius:12px; border:1px solid var(--line);">${c.vi || 'Luyện đọc hiểu ngữ cảnh câu.'}</div>
+        ${listHtml}
+      `;
+    }
+
+    function scoreSpeech() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Trình duyệt hiện tại không hỗ trợ nhận diện giọng nói.');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = activeLesson().lang === 'ja' ? 'ja-JP' : 'en-US';
+      rec.onresult = e => {
+        const heard = e.results[0][0].transcript || '';
+        const norm = str => str.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim().split(/\s+/).filter(Boolean);
+        const want = norm(activeCue().en);
+        const got = norm(heard);
+        const hit = want.filter(w => got.includes(w));
+        const miss = want.filter(w => !got.includes(w));
+
+        const accuracy = want.length ? Math.round((hit.length / want.length) * 1000) / 10 : 0;
+        const completeness = want.length ? Math.min(100, Math.round((got.length / want.length) * 1000) / 10) : 0;
+        const fluency = got.length ? Math.round(((accuracy + completeness) / 2) * 10) / 10 : 0;
+        const overall = Math.round(((accuracy + fluency + completeness) / 3) * 10) / 10;
+
+        app.scores = {
+          accuracy,
+          fluency,
+          completeness,
+          overall,
+          heard,
+          tip: miss.length ? `Cần đọc rõ hơn các từ: ${miss.join(', ')}.` : 'Phát âm rất tự nhiên!'
+        };
+        paintWorkbench();
+      };
+      rec.start();
+    }
+
+    function checkDictation() {
+      const a = activeCue().en.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim();
+      const b = (document.getElementById('dictInput').value || '').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf\s]/gi, '').trim();
+      document.getElementById('dictMsg').innerHTML = a === b
+        ? '<span style="color:var(--mint-deep);">✅ Chính xác!</span>'
+        : `<span style="color:#dc2626;">Đáp án chuẩn: "${activeCue().en}"</span>`;
+    }
+
+    function openCambridge(word) {
+      const box = document.getElementById('cambridgePopup');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:17px; color:var(--rose-deep);">${word}</b>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-mint" style="padding:4px 10px; font-size:12px;" onclick="say('${word.replace(/'/g, "\\'")}', 0.92)">🔊 Đọc</button>
+            <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="document.getElementById('cambridgePopup').style.display='none'">✕</button>
+          </div>
+        </div>
+        <div style="font-size:13px; margin-top:4px;"><b>Ngữ cảnh câu:</b> <i>"${activeCue().en}"</i></div>
+      `;
+    }
+
+    function pickKana(mode) {
+      app.kanaMode = mode;
+      document.getElementById('btnHira').classList.toggle('btn-charcoal', mode === 'hiragana');
+      document.getElementById('btnKata').classList.toggle('btn-charcoal', mode === 'katakana');
+      paintKana();
+    }
+
+    function paintKana() {
+      const list = app.kanaMode === 'hiragana' ? HIRA : KATA;
+      document.getElementById('kanaBoard').innerHTML = list.map(([ch, rom]) => `
+        <div class="kana-card" onclick="say('${ch}', 0.88, 'ja-JP')">
+          <div style="font-size:24px; font-weight:700;" class="jp-font">${ch}</div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--rose-deep);">${rom}</div>
+        </div>
+      `).join('');
+    }
+
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      const log = document.getElementById('chatLog');
+      log.innerHTML += `<div style="text-align:right; margin-bottom:6px;"><span style="background:var(--ink-charcoal); color:#fff; padding:6px 11px; border-radius:12px; display:inline-block;">${txt}</span></div>`;
+      const reply = `Love that energy! "${txt}" — try saying it out loud with crisp rhythm.`;
+      log.innerHTML += `<div style="margin-bottom:6px;"><span style="background:var(--bg-blush); border:1px solid var(--rose-border); color:var(--ink-charcoal); padding:6px 11px; border-radius:12px; display:inline-block;">${reply}</span></div>`;
+      log.scrollTop = log.scrollHeight;
+      say(reply, 0.96, 'en-US');
+    }
+
+    function checkGrammar() {
+      const s = document.getElementById('grammarInput').value.trim();
+      if (!s) return;
+      document.getElementById('grammarResult').innerHTML = `
+        <div class="dict-card"><b>Câu đã nhập:</b> "${s}" — Kiểm tra sự hòa hợp chủ ngữ – động từ, thì và dấu câu cuối câu, sau đó đọc to một lượt để nghe nhịp câu.</div>
+      `;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    mountSlideshow();
+    loadVoices();
+    paintTopics();
+    paintHomeShelves();
+    paintLibrary();
+    paintExplore();
+    paintShorts();
+    paintKana();
+  </script>
+</body>
+</html>
