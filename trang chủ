@@ -44,7 +44,6 @@
       font-family: 'Noto Sans JP', 'Baloo 2', sans-serif;
     }
 
-    /* Thanh điều hướng trên cùng */
     .top-nav {
       position: sticky;
       top: 0;
@@ -206,7 +205,6 @@
       display: block;
     }
 
-    /* Hàng trên cùng: Trái là Video mẫu (lấp đầy chỗ trắng), Phải là khối tạo bài học (đã bỏ khung ảnh) */
     .home-top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -233,37 +231,19 @@
       gap: 12px;
     }
 
-    .featured-thumb-box {
-      position: relative;
+    .featured-slot-box {
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 15px;
-      overflow: hidden;
-      background: var(--ink-dark);
-      cursor: pointer;
-    }
-
-    .featured-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .featured-thumb-box:hover img {
-      transform: scale(1.03);
-    }
-
-    .featured-play-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20, 20, 22, 0.06) 0%, rgba(20, 20, 22, 0.78) 100%);
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 16px;
-      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
     }
 
     .hero-convert-card {
@@ -454,7 +434,6 @@
       font-weight: 700;
     }
 
-    /* Thanh đầu Studio: Quay lại + Tên bài + 4 kỹ năng */
     .studio-topbar {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -507,7 +486,6 @@
       color: #ffffff;
     }
 
-    /* Bố cục 2 cột trong Studio: Trái (Video + IPA từng từ + Dịch Việt), Phải (Phụ đề song song) */
     .studio-main-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.92fr);
@@ -794,30 +772,31 @@
     <!-- TRANG CHỦ -->
     <section class="page-view active" id="page-home">
       <div class="home-top-grid">
-        <!-- BÊN TRÁI (Lấp đầy phần trắng bóc): Video mẫu JENNIE - Mantra -->
+        <!-- BÊN TRÁI: Khung chờ chọn video / mở Studio -->
         <div class="featured-video-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="hero-eyebrow" style="margin:0;">★ VIDEO MẪU · BẤM ĐỂ HỌC NGAY</span>
-            <span style="font-size:12px; font-weight:800; color:var(--text-muted);">B1 Trung cấp · EN</span>
+            <span class="hero-eyebrow" style="margin:0;">✦ KHUNG VIDEO CHỜ CHỌN</span>
+            <span style="font-size:12px; font-weight:800; color:var(--text-muted);">EN & JA</span>
           </div>
 
-          <div class="featured-thumb-box" onclick="openLessonInStudio('jennie-mantra', 'shadowing')">
-            <img src="https://img.youtube.com/vi/qsQqvqyhbW4/hqdefault.jpg" alt="JENNIE - Mantra" />
-            <div class="featured-play-overlay">
-              <div style="font-size:21px; font-weight:800;">JENNIE - Mantra (Official Video)</div>
-              <div style="font-size:13px; color:#f3d5e0;">Phụ đề song song Anh - Việt · Phiên âm IPA từng từ · AI tổng kết sau bài học</div>
+          <div class="featured-slot-box">
+            <div style="font-size:16px; font-weight:800; color:var(--ink-dark);">Chưa gắn video cố định</div>
+            <div style="font-size:13px; color:var(--text-muted); max-width:360px;">Dán link YouTube ở ô bên phải, tải file video lên, hoặc bấm Thêm video để bắt đầu học ngay.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+              <button class="btn btn-primary" onclick="openAddVideoModal()">➕ Thêm video</button>
+              <button class="btn" onclick="switchPage('library')">📚 Xem danh sách</button>
             </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="openLessonInStudio('jennie-mantra', 'shadowing')">🎙️ Shadowing</button>
-            <button class="btn" onclick="openLessonInStudio('jennie-mantra', 'pronunciation')">🎤 Phát âm</button>
-            <button class="btn" onclick="openLessonInStudio('jennie-mantra', 'listening')">🎧 Luyện nghe</button>
-            <button class="btn" onclick="openLessonInStudio('jennie-mantra', 'exercise')">📝 Bài tập</button>
+            <button class="btn" onclick="openStudioWithSkill('shadowing')">🎙️ Shadowing</button>
+            <button class="btn" onclick="openStudioWithSkill('pronunciation')">🎤 Phát âm</button>
+            <button class="btn" onclick="openStudioWithSkill('listening')">🎧 Luyện nghe</button>
+            <button class="btn" onclick="openStudioWithSkill('exercise')">📝 Bài tập</button>
           </div>
         </div>
 
-        <!-- BÊN PHẢI: Khối tạo bài học từ link / video (đã bỏ ô khung hình ảnh) -->
+        <!-- BÊN PHẢI: Khối tạo bài học từ link / video -->
         <div class="hero-convert-card">
           <div>
             <div class="hero-eyebrow">✦ HỌC QUA VIDEO · ENGLISH & JAPANESE</div>
@@ -835,7 +814,7 @@
                 📁 Tải lên video
                 <input type="file" accept="video/*" style="display:none;" onchange="handleLocalVideoUpload(this.files[0])" />
               </label>
-              <button class="btn btn-dark" onclick="openLessonInStudio('jennie-mantra', 'shadowing')">🎬 Mở Studio</button>
+              <button class="btn btn-dark" onclick="switchPage('studio')">🎬 Mở Studio</button>
             </div>
           </div>
         </div>
@@ -861,7 +840,7 @@
           </select>
         </div>
         <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">
-          Bấm vào video bất kỳ để mở phòng học song song
+          Thêm video của riêng bạn để luyện ngay trong Studio
         </div>
       </div>
 
@@ -874,7 +853,7 @@
       <div class="shelf-header">
         <div>
           <h2 class="shelf-title">📚 Thư viện bài học của bạn</h2>
-          <p class="shelf-sub">Chọn một bài học để mở giao diện video + phụ đề song song + luyện kỹ năng.</p>
+          <p class="shelf-sub">Các video bạn thêm từ link YouTube hoặc tải lên sẽ hiển thị tại đây.</p>
         </div>
         <button class="btn btn-primary" onclick="openAddVideoModal()">➕ Thêm video mới</button>
       </div>
@@ -902,18 +881,19 @@
       <div class="shelf-header">
         <div>
           <h2 class="shelf-title">⚡ Short — Video ngắn Tiếng Anh & Tiếng Nhật</h2>
-          <p class="shelf-sub">Luyện nhanh từng câu ngắn, bấm vào thẻ để mở ngay trong Studio.</p>
+          <p class="shelf-sub">Thêm video ngắn hoặc mẫu luyện câu để mở nhanh trong Studio.</p>
         </div>
+        <button class="btn btn-primary" onclick="openAddVideoModal()">➕ Thêm video ngắn</button>
       </div>
       <div class="shorts-grid" id="shortsGrid"></div>
     </section>
 
-    <!-- STUDIO HỌC TẬP (Như Ảnh 2) -->
+    <!-- STUDIO HỌC TẬP -->
     <section class="page-view" id="page-studio">
       <div class="studio-topbar">
         <div class="studio-left-title">
           <button class="btn" onclick="switchPage('home')">← Quay lại</button>
-          <span id="studioLessonTitle">JENNIE - Mantra</span>
+          <span id="studioLessonTitle">Chưa chọn video</span>
           <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="studioClock">⏱️ 00:00</span>
         </div>
 
@@ -954,7 +934,7 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:16px;">Phụ đề</strong>
-            <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="studioLineCounter">Câu 1 / 4</span>
+            <span style="font-size:12px; color:var(--text-muted); font-weight:700;" id="studioLineCounter">Câu 0 / 0</span>
           </div>
           <div class="parallel-sub-list" id="parallelSubList"></div>
         </div>
@@ -1024,37 +1004,6 @@
 
     const CATALOG = [
       {
-        id: 'jennie-mantra',
-        title: 'JENNIE - Mantra',
-        lang: 'en',
-        ytId: 'qsQqvqyhbW4',
-        level: 'B1 Trung cấp',
-        goal: 'Shadowing & Phát âm',
-        topics: ['Âm nhạc & Pop', 'Truyền thông'],
-        shelves: ['Đang thịnh hành', 'Playlist'],
-        keyVocab: [
-          { word: 'mantra', ipa: '/ˈmæn.trə/', meaning: 'câu thần chú, châm ngôn sống tự tin' },
-          { word: 'drama', ipa: '/ˈdrɑː.mə/', meaning: 'chuyện ồn ào, rắc rối không đáng có' },
-          { word: 'glowin\'', ipa: '/ˈɡləʊ.ɪŋ/', meaning: 'tỏa sáng, rạng rỡ từ bên trong' }
-        ],
-        quiz: {
-          question: 'Trong câu "Pretty girls don\'t do drama \'less we wanna", cụm "\'less we wanna" có nghĩa gần nhất với gì?',
-          options: [
-            'Trừ khi chúng mình muốn như vậy',
-            'Vì chúng mình đang vội',
-            'Sau khi kết thúc buổi tập'
-          ],
-          answerIndex: 0,
-          explain: '\'less là dạng rút gọn khẩu ngữ của unless (trừ khi).'
-        },
-        sentences: [
-          { start: 0, end: 6, text: 'Pretty, pretty, pretty, pretty.', vi: 'Xinh đẹp, xinh đẹp, rạng rỡ hết nấc.', words: [{ w: 'Pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty,', ipa: 'ˈprɪt.i' }, { w: 'pretty.', ipa: 'ˈprɪt.i' }] },
-          { start: 6, end: 13, text: 'This that pretty-girl mantra, just touched down in L.A.', vi: 'Thần chú tự tin của những cô gái rạng rỡ, vừa đáp xuống L.A.', words: [{ w: 'This', ipa: 'ðɪs' }, { w: 'that', ipa: 'ðæt' }, { w: 'pretty-girl', ipa: 'ˈprɪt.i ɡɜːl' }, { w: 'mantra,', ipa: 'ˈmæn.trə' }, { w: 'just', ipa: 'dʒʌst' }, { w: 'touched', ipa: 'tʌtʃt' }, { w: 'down', ipa: 'daʊn' }, { w: 'in', ipa: 'ɪn' }, { w: 'L.A.', ipa: 'el eɪ' }] },
-          { start: 13, end: 20, text: "Pretty girls don't do drama 'less we wanna.", vi: 'Con gái xinh không dính drama trừ khi muốn.', words: [{ w: 'Pretty', ipa: 'ˈprɪt.i' }, { w: 'girls', ipa: 'ɡɜːlz' }, { w: "don't", ipa: 'dəʊnt' }, { w: 'do', ipa: 'duː' }, { w: 'drama', ipa: 'ˈdrɑː.mə' }, { w: "'less", ipa: 'les' }, { w: 'we', ipa: 'wiː' }, { w: 'wanna.', ipa: 'ˈwɒn.ə' }] },
-          { start: 20, end: 36, text: "Inside glowin' like the sun, you're gonna feel this every day.", vi: 'Bên trong tỏa sáng như ánh mặt trời, cảm nhận từng ngày.', words: [{ w: 'Inside', ipa: 'ˌɪnˈsaɪd' }, { w: "glowin'", ipa: 'ˈɡləʊ.ɪŋ' }, { w: 'like', ipa: 'laɪk' }, { w: 'the', ipa: 'ðə' }, { w: 'sun,', ipa: 'sʌn' }, { w: "you're", ipa: 'jɔːr' }, { w: 'gonna', ipa: 'ˈɡɒn.ə' }, { w: 'feel', ipa: 'fiːl' }, { w: 'this', ipa: 'ðɪs' }, { w: 'every', ipa: 'ˈev.ri' }, { w: 'day.', ipa: 'deɪ' }] }
-        ]
-      },
-      {
         id: 'en-b1-habits',
         title: 'How to Build Better Daily Habits',
         lang: 'en',
@@ -1114,7 +1063,6 @@
     ];
 
     const SHORTS_LIST = [
-      { id: 's1', lang: 'en', tag: 'EN SHORT', title: 'Zero drama, pure glow.', sub: 'Không drama, chỉ tỏa sáng.', sample: 'Zero drama, pure glow.', ytId: 'qsQqvqyhbW4', start: 36 },
       { id: 's2', lang: 'en', tag: 'EN SHORT', title: 'Stay consistent every day.', sub: 'Duy trì đều đặn mỗi ngày.', sample: 'Stay consistent every day.', ytId: 'aircAruvnKk', start: 18 },
       { id: 's3', lang: 'ja', tag: 'JA SHORT · N5', title: 'きょうは いい てんき です ね', sub: 'Kyō wa ii tenki desu ne · Hôm nay trời đẹp nhỉ.', sample: 'きょうは いい てんき です ね', ytId: '8plW2_5L1sI', start: 16 }
     ];
@@ -1187,6 +1135,11 @@
       if (pageId === 'studio') renderStudio();
       if (pageId === 'kana') renderKanaGrid();
       if (pageId === 'ai') initAiWelcome();
+    }
+
+    function openStudioWithSkill(skill) {
+      state.skillTab = skill;
+      switchPage('studio');
     }
 
     function populateVoices() {
