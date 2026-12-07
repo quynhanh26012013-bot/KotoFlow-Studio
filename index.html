@@ -281,12 +281,11 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .video-stage-4x3 video {
+    .video-stage-4x3 iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: none;
       display: block;
-      background: #141416;
     }
 
     .video-reel-bar {
@@ -295,27 +294,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .video-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .video-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: #d8ced4;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .video-dot.active {
-      width: 20px;
-      background: var(--ink-charcoal);
     }
 
     .filter-bar {
@@ -733,21 +711,19 @@
           </div>
         </div>
 
-        <!-- KHUNG 4:3 — 3 VIDEO TỰ CHẠY NGAY KHI VÀO WEB VÀ HẾT VIDEO LÀ TỰ NEXT -->
+        <!-- KHUNG 4:3 — DUY NHẤT 1 VIDEO TỰ CHẠY KHI VÀO WEB -->
         <div class="video-reel-col">
           <div class="video-stage-4x3" id="heroVideoStage">
-            <video id="heroReelPlayer" autoplay muted playsinline controls onended="nextHeroVideo()"></video>
+            <iframe
+              src="https://www.youtube.com/embed/Q1Xbl8SOb3g?autoplay=1&mute=1&loop=1&playlist=Q1Xbl8SOb3g&rel=0&playsinline=1"
+              title="JENNIE. Pioneering a bigger world."
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
           </div>
           <div class="video-reel-bar">
-            <span id="heroVideoLabel" style="font-size:12.5px; font-weight:800; color:var(--text-sub);"></span>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div class="video-dots" id="heroVideoDots"></div>
-              <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="nextHeroVideo()">Next ›</button>
-              <label class="btn btn-rose" style="padding:4px 10px; font-size:12px; cursor:pointer;">
-                + Thêm video MP4
-                <input type="file" accept="video/*" multiple style="display:none;" onchange="addLocalReelVideos(this.files)" />
-              </label>
-            </div>
+            <span style="font-size:12.5px; font-weight:800; color:var(--text-sub);">▶ JENNIE. Pioneering a bigger world.</span>
+            <button class="btn btn-rose" style="padding:4px 10px; font-size:12px;" onclick="launchLesson('jennie-moncler')">Học bài này →</button>
           </div>
         </div>
       </div>
@@ -911,21 +887,6 @@
   </div>
 
   <script>
-    const DEFAULT_REEL_VIDEOS = [
-      {
-        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        title: 'Clip 1 · Tự chạy & Next tiếp'
-      },
-      {
-        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-        title: 'Clip 2 · Tự chạy & Next tiếp'
-      },
-      {
-        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-        title: 'Clip 3 · Tự chạy & Next tiếp'
-      }
-    ];
-
     const TOPIC_LIST = ['Tất cả', 'Mới bắt đầu', 'Tin tức', 'Truyền thông', 'Âm nhạc & Pop', 'Giao tiếp', 'Tiếng Nhật cơ bản'];
 
     const LESSONS = [
@@ -1012,8 +973,6 @@
     const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
 
     const app = {
-      reelList: [...DEFAULT_REEL_VIDEOS],
-      reelIdx: 0,
       topic: 'Tất cả',
       langFilter: 'all',
       lessonId: 'jennie-moncler',
@@ -1027,41 +986,6 @@
       player: null,
       ticker: null
     };
-
-    function playReelAt(idx) {
-      const player = document.getElementById('heroReelPlayer');
-      const label = document.getElementById('heroVideoLabel');
-      const dots = document.getElementById('heroVideoDots');
-      if (!player || !label || !dots || !app.reelList.length) return;
-
-      app.reelIdx = (idx + app.reelList.length) % app.reelList.length;
-      const item = app.reelList[app.reelIdx];
-
-      player.src = item.src;
-      player.muted = true;
-      player.load();
-      player.play().catch(() => {});
-
-      label.textContent = `▶ ${item.title} (${app.reelIdx + 1}/${app.reelList.length})`;
-      dots.innerHTML = app.reelList.map((v, i) => `
-        <button class="video-dot ${i === app.reelIdx ? 'active' : ''}" onclick="playReelAt(${i})" aria-label="${v.title}"></button>
-      `).join('');
-    }
-
-    function nextHeroVideo() {
-      playReelAt(app.reelIdx + 1);
-    }
-
-    function addLocalReelVideos(fileList) {
-      const files = Array.from(fileList || []).filter(f => f.type.startsWith('video/'));
-      if (!files.length) return;
-      const mapped = files.map(f => ({
-        src: URL.createObjectURL(f),
-        title: f.name
-      }));
-      app.reelList = mapped;
-      playReelAt(0);
-    }
 
     function poolLessons() {
       return [...LESSONS, ...app.customLessons];
@@ -1608,7 +1532,6 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    playReelAt(0);
     loadVoices();
     paintTopics();
     paintHomeShelves();
