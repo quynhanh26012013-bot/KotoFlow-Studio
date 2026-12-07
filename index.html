@@ -281,11 +281,12 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .video-stage-4x3 iframe {
+    .video-stage-4x3 video {
       width: 100%;
       height: 100%;
-      border: none;
+      object-fit: cover;
       display: block;
+      background: #141416;
     }
 
     .video-reel-bar {
@@ -732,15 +733,20 @@
           </div>
         </div>
 
-        <!-- KHUNG 4:3 — 3 VIDEO TỰ CHẠY NGAY KHI VÀO WEB VÀ TỰ NEXT TIẾP -->
-        <div class="video-reel-col" onmouseenter="pauseHeroReel()" onmouseleave="resumeHeroReel()">
-          <div class="video-stage-4x3" id="heroVideoStage"></div>
+        <!-- KHUNG 4:3 — 3 VIDEO TỰ CHẠY NGAY KHI VÀO WEB VÀ HẾT VIDEO LÀ TỰ NEXT -->
+        <div class="video-reel-col">
+          <div class="video-stage-4x3" id="heroVideoStage">
+            <video id="heroReelPlayer" autoplay muted playsinline controls onended="nextHeroVideo()"></video>
+          </div>
           <div class="video-reel-bar">
             <span id="heroVideoLabel" style="font-size:12.5px; font-weight:800; color:var(--text-sub);"></span>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div class="video-dots" id="heroVideoDots"></div>
               <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="nextHeroVideo()">Next ›</button>
-              <button class="btn btn-rose" style="padding:4px 10px; font-size:12px;" onclick="openHeroVideoInStudio()">Học bài này →</button>
+              <label class="btn btn-rose" style="padding:4px 10px; font-size:12px; cursor:pointer;">
+                + Thêm video MP4
+                <input type="file" accept="video/*" multiple style="display:none;" onchange="addLocalReelVideos(this.files)" />
+              </label>
             </div>
           </div>
         </div>
@@ -905,10 +911,19 @@
   </div>
 
   <script>
-    const HERO_VIDEOS = [
-      { ytId: 'Q1Xbl8SOb3g', title: 'JENNIE. Pioneering a bigger world.', lessonId: 'jennie-moncler', durationMs: 68000 },
-      { ytId: 'qsQqvqyhbW4', title: 'JENNIE - Mantra', lessonId: 'jennie-mantra', durationMs: 25000 },
-      { ytId: '8plW2_5L1sI', title: 'Tiếng Nhật từ số 0: Chào hỏi & Giới thiệu', lessonId: 'jp-zero-intro', durationMs: 25000 }
+    const DEFAULT_REEL_VIDEOS = [
+      {
+        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        title: 'Clip 1 · Tự chạy & Next tiếp'
+      },
+      {
+        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        title: 'Clip 2 · Tự chạy & Next tiếp'
+      },
+      {
+        src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        title: 'Clip 3 · Tự chạy & Next tiếp'
+      }
     ];
 
     const TOPIC_LIST = ['Tất cả', 'Mới bắt đầu', 'Tin tức', 'Truyền thông', 'Âm nhạc & Pop', 'Giao tiếp', 'Tiếng Nhật cơ bản'];
@@ -971,33 +986,6 @@
         ]
       },
       {
-        id: 'daily-habits-b1',
-        title: 'How to Build Better Daily Habits',
-        lang: 'en',
-        ytId: 'aircAruvnKk',
-        level: 'B1 Trung cấp',
-        goal: 'Nghe & Từ vựng',
-        topics: ['Truyền thông', 'Giao tiếp'],
-        shelves: ['B1 Trung cấp', 'Podcast'],
-        cues: [
-          { start: 10, end: 18, en: 'You just need to make your plan better.', vi: 'Bạn chỉ cần làm cho kế hoạch của mình tốt hơn.', tokens: 'You just need to make your plan better.'.split(/\s+/).map(w => ({ w })) },
-          { start: 18, end: 27, en: 'Am I learning something new every day?', vi: 'Mỗi ngày mình có học thêm điều gì mới không?', tokens: 'Am I learning something new every day?'.split(/\s+/).map(w => ({ w })) }
-        ]
-      },
-      {
-        id: 'media-trends-b2',
-        title: 'Tech & Media Trends for Gen Z',
-        lang: 'en',
-        ytId: 'hnp1pt8biR0',
-        level: 'B2 / N4',
-        goal: 'Nghe & Từ vựng',
-        topics: ['Tin tức', 'Truyền thông'],
-        shelves: ['Podcast', 'Đang thịnh hành'],
-        cues: [
-          { start: 5, end: 14, en: 'Creative tools help young learners study faster.', vi: 'Công cụ sáng tạo giúp người học trẻ tiếp thu nhanh hơn.', tokens: 'Creative tools help young learners study faster.'.split(/\s+/).map(w => ({ w })) }
-        ]
-      },
-      {
         id: 'jp-zero-intro',
         title: 'Tiếng Nhật từ số 0: Chào hỏi & Giới thiệu',
         lang: 'ja',
@@ -1015,17 +1003,17 @@
 
     const SHORTS = [
       { id: 'sh1', lang: 'en', badge: 'EN SHORT', title: 'Zero drama, pure glow.', vi: 'Không drama, chỉ tỏa sáng.', ytId: 'qsQqvqyhbW4', start: 36 },
-      { id: 'sh2', lang: 'en', badge: 'EN SHORT', title: 'Stay consistent every day.', vi: 'Duy trì đều đặn mỗi ngày.', ytId: 'aircAruvnKk', start: 18 },
-      { id: 'sh3', lang: 'ja', badge: 'JA SHORT · N5', title: 'きょうは いい てんき です ね', vi: 'Kyō wa ii tenki desu ne · Hôm nay trời đẹp nhỉ.', ytId: '8plW2_5L1sI', start: 16 },
-      { id: 'sh4', lang: 'ja', badge: 'JA SHORT · N5', title: 'まいにち れんしゅう します', vi: 'Mainichi renshū shimasu · Luyện tập mỗi ngày.', ytId: '8plW2_5L1sI', start: 8 }
+      { id: 'sh2', lang: 'en', badge: 'EN SHORT', title: 'Stay consistent every day.', vi: 'Duy trì đều đặn mỗi ngày.', ytId: 'Q1Xbl8SOb3g', start: 14 },
+      { id: 'sh3', lang: 'ja', badge: 'JA SHORT · N5', title: 'きょうは いい てんき です ね', vi: 'Hôm nay trời đẹp nhỉ.', ytId: '8plW2_5L1sI', start: 16 },
+      { id: 'sh4', lang: 'ja', badge: 'JA SHORT · N5', title: 'まいにち れんしゅう します', vi: 'Luyện tập mỗi ngày.', ytId: '8plW2_5L1sI', start: 8 }
     ];
 
     const HIRA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
     const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
 
     const app = {
-      heroIdx: 0,
-      heroTimer: null,
+      reelList: [...DEFAULT_REEL_VIDEOS],
+      reelIdx: 0,
       topic: 'Tất cả',
       langFilter: 'all',
       lessonId: 'jennie-moncler',
@@ -1040,59 +1028,39 @@
       ticker: null
     };
 
-    function renderHeroReel() {
-      const stage = document.getElementById('heroVideoStage');
-      const dots = document.getElementById('heroVideoDots');
+    function playReelAt(idx) {
+      const player = document.getElementById('heroReelPlayer');
       const label = document.getElementById('heroVideoLabel');
-      if (!stage || !dots || !label) return;
+      const dots = document.getElementById('heroVideoDots');
+      if (!player || !label || !dots || !app.reelList.length) return;
 
-      const current = HERO_VIDEOS[app.heroIdx] || HERO_VIDEOS[0];
-      stage.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/${current.ytId}?autoplay=1&mute=1&rel=0&playsinline=1"
-          title="${current.title}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      `;
-      label.textContent = `▶ ${current.title} (${app.heroIdx + 1}/${HERO_VIDEOS.length})`;
+      app.reelIdx = (idx + app.reelList.length) % app.reelList.length;
+      const item = app.reelList[app.reelIdx];
 
-      dots.innerHTML = HERO_VIDEOS.map((v, i) => `
-        <button class="video-dot ${i === app.heroIdx ? 'active' : ''}" onclick="goToHeroVideo(${i})" aria-label="${v.title}"></button>
+      player.src = item.src;
+      player.muted = true;
+      player.load();
+      player.play().catch(() => {});
+
+      label.textContent = `▶ ${item.title} (${app.reelIdx + 1}/${app.reelList.length})`;
+      dots.innerHTML = app.reelList.map((v, i) => `
+        <button class="video-dot ${i === app.reelIdx ? 'active' : ''}" onclick="playReelAt(${i})" aria-label="${v.title}"></button>
       `).join('');
     }
 
-    function goToHeroVideo(idx) {
-      app.heroIdx = (idx + HERO_VIDEOS.length) % HERO_VIDEOS.length;
-      renderHeroReel();
-      resumeHeroReel();
-    }
-
     function nextHeroVideo() {
-      goToHeroVideo(app.heroIdx + 1);
+      playReelAt(app.reelIdx + 1);
     }
 
-    function resumeHeroReel() {
-      pauseHeroReel();
-      const current = HERO_VIDEOS[app.heroIdx] || HERO_VIDEOS[0];
-      const waitMs = current.durationMs || 30000;
-      app.heroTimer = setTimeout(() => {
-        app.heroIdx = (app.heroIdx + 1) % HERO_VIDEOS.length;
-        renderHeroReel();
-        resumeHeroReel();
-      }, waitMs);
-    }
-
-    function pauseHeroReel() {
-      if (app.heroTimer) {
-        clearTimeout(app.heroTimer);
-        app.heroTimer = null;
-      }
-    }
-
-    function openHeroVideoInStudio() {
-      const current = HERO_VIDEOS[app.heroIdx] || HERO_VIDEOS[0];
-      launchLesson(current.lessonId || 'jennie-moncler');
+    function addLocalReelVideos(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('video/'));
+      if (!files.length) return;
+      const mapped = files.map(f => ({
+        src: URL.createObjectURL(f),
+        title: f.name
+      }));
+      app.reelList = mapped;
+      playReelAt(0);
     }
 
     function poolLessons() {
@@ -1157,12 +1125,8 @@
       const pill = document.getElementById(`nav-${id}`);
       if (pill) pill.classList.add('active');
       if (id === 'studio') {
-        pauseHeroReel();
         mountPlayer();
         paintStudio();
-      } else if (id === 'home') {
-        renderHeroReel();
-        resumeHeroReel();
       }
     }
 
@@ -1644,8 +1608,7 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    renderHeroReel();
-    resumeHeroReel();
+    playReelAt(0);
     loadVoices();
     paintTopics();
     paintHomeShelves();
