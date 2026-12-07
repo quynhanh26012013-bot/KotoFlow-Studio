@@ -222,7 +222,7 @@
       padding: 26px;
       box-shadow: var(--shadow-soft);
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.95fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
       gap: 22px;
       align-items: center;
       margin-bottom: 22px;
@@ -264,67 +264,57 @@
       margin-bottom: 14px;
     }
 
-    .slide-stage-4x3 {
+    .video-reel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .video-stage-4x3 {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: var(--r-lg);
       overflow: hidden;
       border: 1.5px solid var(--rose-border);
-      background: #f6f4f7;
+      background: #141416;
       box-shadow: var(--shadow-soft);
     }
 
-    .slide-track {
-      display: flex;
+    .video-stage-4x3 iframe {
       width: 100%;
       height: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .slide-item {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .slide-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
+      border: none;
       display: block;
     }
 
-    .slide-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+    .video-reel-bar {
       display: flex;
-      gap: 6px;
-      z-index: 3;
-      background: rgba(20, 20, 22, 0.35);
-      padding: 5px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .slide-dot {
+    .video-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .video-dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
       border: none;
-      background: rgba(255, 255, 255, 0.55);
+      background: #d8ced4;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .slide-dot.active {
+    .video-dot.active {
       width: 20px;
-      background: #ffffff;
+      background: var(--ink-charcoal);
     }
 
     .filter-bar {
@@ -748,10 +738,16 @@
           </div>
         </div>
 
-        <!-- KHUNG 4:3 LƯỚT ẢNH TỰ ĐỘNG -->
-        <div class="slide-stage-4x3" id="heroSlideStage" onmouseenter="pauseSlideTimer()" onmouseleave="resumeSlideTimer()">
-          <div class="slide-track" id="heroSlideTrack"></div>
-          <div class="slide-dots" id="heroSlideDots"></div>
+        <!-- KHUNG 4:3 LƯỚT VIDEO TỰ ĐỘNG -->
+        <div class="video-reel-col" onmouseenter="pauseHeroReel()" onmouseleave="resumeHeroReel()">
+          <div class="video-stage-4x3" id="heroVideoStage"></div>
+          <div class="video-reel-bar">
+            <span id="heroVideoLabel" style="font-size:12.5px; font-weight:800; color:var(--text-sub);"></span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="video-dots" id="heroVideoDots"></div>
+              <button class="btn btn-rose" style="padding:4px 10px; font-size:12px;" onclick="openHeroVideoInStudio()">Học bài này →</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -914,22 +910,12 @@
   </div>
 
   <script>
-    const SLIDE_IMAGES = [
-      { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Placeholder_view_vector.svg/681px-Placeholder_view_vector.svg.png', alt: 'Ảnh 1', pos: 'center 25%' }
+    const HERO_VIDEOS = [
+      { ytId: 'qsQqvqyhbW4', title: 'JENNIE - Mantra (EN)', lessonId: 'jennie-mantra' },
+      { ytId: '8plW2_5L1sI', title: 'Tiếng Nhật từ số 0 (JA)', lessonId: 'jp-zero-intro' },
+      { ytId: 'aircAruvnKk', title: 'Daily Habits & Learning (EN)', lessonId: 'daily-habits-b1' }
     ];
-  </script>
-  <script>
-    (function () {
-      const imgs = [
-        'image_23e086.png',
-        'image_23e710.jpg',
-        'image_23e822.jpg'
-      ];
-      SLIDE_IMAGES.length = 0;
-      // Ảnh được lấy trực tiếp từ dữ liệu đính kèm phiên làm việc
-    })();
-  </script>
-  <script>
+
     const TOPIC_LIST = ['Tất cả', 'Mới bắt đầu', 'Tin tức', 'Truyền thông', 'Âm nhạc & Pop', 'Giao tiếp', 'Tiếng Nhật cơ bản'];
 
     const LESSONS = [
@@ -1002,11 +988,11 @@
     const HIRA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
     const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
 
-    const SLIDE_INTERVAL_MS = 3200;
+    const HERO_REEL_INTERVAL_MS = 12000;
 
     const app = {
-      slideIdx: 0,
-      slideTimer: null,
+      heroIdx: 0,
+      heroTimer: null,
       topic: 'Tất cả',
       langFilter: 'all',
       lessonId: 'jennie-mantra',
@@ -1021,59 +1007,52 @@
       ticker: null
     };
 
-    function mountSlideshow() {
-      const track = document.getElementById('heroSlideTrack');
-      const dots = document.getElementById('heroSlideDots');
-      if (!track || !dots) return;
+    function renderHeroReel() {
+      const stage = document.getElementById('heroVideoStage');
+      const dots = document.getElementById('heroVideoDots');
+      const label = document.getElementById('heroVideoLabel');
+      if (!stage || !dots || !label) return;
 
-      const list = [
-        { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f7f7f7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#666" font-family="sans-serif" font-size="24">Tấm 1</text></svg>'), alt: 'Ảnh 1', pos: 'center 25%' }
-      ];
-      // Thay thế 3 ảnh thực tế của bạn vào mảng dưới đây khi chạy
-      const activeSlides = [
-        { src: './image_23e086.png', alt: 'Ảnh 1', pos: 'center 25%' },
-        { src: './image_23e710.jpg', alt: 'Ảnh 2', pos: 'center 18%' },
-        { src: './image_23e822.jpg', alt: 'Ảnh 3', pos: 'center 20%' }
-      ];
+      const current = HERO_VIDEOS[app.heroIdx] || HERO_VIDEOS[0];
+      stage.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${current.ytId}?rel=0&playsinline=1"
+          title="${current.title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
+      label.textContent = `▶ ${current.title}`;
 
-      track.innerHTML = activeSlides.map(item => `
-        <div class="slide-item">
-          <img src="${item.src}" alt="${item.alt}" style="object-position:${item.pos || 'center'};" />
-        </div>
+      dots.innerHTML = HERO_VIDEOS.map((v, i) => `
+        <button class="video-dot ${i === app.heroIdx ? 'active' : ''}" onclick="goToHeroVideo(${i})" aria-label="${v.title}"></button>
       `).join('');
-
-      dots.innerHTML = activeSlides.map((_, idx) => `
-        <button class="slide-dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})" aria-label="Ảnh ${idx + 1}"></button>
-      `).join('');
-
-      goToSlide(0);
-      resumeSlideTimer();
     }
 
-    function goToSlide(idx) {
-      const total = document.querySelectorAll('#heroSlideTrack .slide-item').length || 1;
-      app.slideIdx = (idx + total) % total;
-      const track = document.getElementById('heroSlideTrack');
-      if (track) {
-        track.style.transform = `translateX(-${app.slideIdx * 100}%)`;
+    function goToHeroVideo(idx) {
+      app.heroIdx = (idx + HERO_VIDEOS.length) % HERO_VIDEOS.length;
+      renderHeroReel();
+      resumeHeroReel();
+    }
+
+    function resumeHeroReel() {
+      pauseHeroReel();
+      app.heroTimer = setInterval(() => {
+        app.heroIdx = (app.heroIdx + 1) % HERO_VIDEOS.length;
+        renderHeroReel();
+      }, HERO_REEL_INTERVAL_MS);
+    }
+
+    function pauseHeroReel() {
+      if (app.heroTimer) {
+        clearInterval(app.heroTimer);
+        app.heroTimer = null;
       }
-      document.querySelectorAll('#heroSlideDots .slide-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === app.slideIdx);
-      });
     }
 
-    function resumeSlideTimer() {
-      pauseSlideTimer();
-      app.slideTimer = setInterval(() => {
-        goToSlide(app.slideIdx + 1);
-      }, SLIDE_INTERVAL_MS);
-    }
-
-    function pauseSlideTimer() {
-      if (app.slideTimer) {
-        clearInterval(app.slideTimer);
-        app.slideTimer = null;
-      }
+    function openHeroVideoInStudio() {
+      const current = HERO_VIDEOS[app.heroIdx] || HERO_VIDEOS[0];
+      launchLesson(current.lessonId || 'jennie-mantra');
     }
 
     function poolLessons() {
@@ -1138,8 +1117,11 @@
       const pill = document.getElementById(`nav-${id}`);
       if (pill) pill.classList.add('active');
       if (id === 'studio') {
+        pauseHeroReel();
         mountPlayer();
         paintStudio();
+      } else if (id === 'home') {
+        resumeHeroReel();
       }
     }
 
@@ -1339,7 +1321,9 @@
     document.head.appendChild(ytTag);
 
     window.onYouTubeIframeAPIReady = function () {
-      mountPlayer();
+      if (document.getElementById('view-studio').classList.contains('active')) {
+        mountPlayer();
+      }
     };
 
     function mountPlayer() {
@@ -1620,7 +1604,8 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    mountSlideshow();
+    renderHeroReel();
+    resumeHeroReel();
     loadVoices();
     paintTopics();
     paintHomeShelves();
