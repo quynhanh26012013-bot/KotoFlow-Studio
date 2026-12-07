@@ -659,6 +659,14 @@
       border-color: var(--rose);
       background: var(--bg-blush);
     }
+
+    .ai-status {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
@@ -683,6 +691,7 @@
     </nav>
 
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="openApiModal()" id="apiKeyBtn">🔑 Gemini API Key</button>
       <select class="select-control" id="voicePicker" onchange="app.voice = this.value" title="Giọng nữ Google"></select>
       <button class="btn btn-rose" onclick="previewVoice()">🎙️ Nghe thử</button>
     </div>
@@ -695,20 +704,21 @@
         <div>
           <div class="badge-rose">✦ HỌC QUA VIDEO · ENGLISH & JAPANESE</div>
           <h1 class="banner-title">Biến mọi video yêu thích thành bài học</h1>
-          <p class="banner-sub">Dán link YouTube hoặc tải video lên để học phụ đề song song, luyện shadowing, kiểm tra phát âm và tra từ kiểu Cambridge.</p>
+          <p class="banner-sub">Dán link YouTube hoặc tải video lên để AI tự chia mốc thời gian từng câu, dịch tiếng Việt và chạy phụ đề đồng bộ khi phát.</p>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
             <input type="text" class="field" id="homeYtInput" placeholder="Dán link YouTube (VD: https://www.youtube.com/watch?v=...)" />
-            <button class="btn btn-mint" onclick="createFromHomeLink()">Tạo bài học ngay</button>
+            <button class="btn btn-mint" id="homeCreateBtn" onclick="createFromHomeLink()">Tạo bài học ngay</button>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <label class="btn btn-rose" style="cursor:pointer;">
-              📁 Tải lên video
-              <input type="file" accept="video/*" style="display:none;" onchange="createFromLocalFile(this.files[0])" />
+              📁 Tải lên video / âm thanh
+              <input type="file" accept="video/*,audio/*" style="display:none;" onchange="createFromLocalFile(this.files[0])" />
             </label>
             <button class="btn btn-charcoal" onclick="goView('studio')">🎬 Mở Studio</button>
           </div>
+          <div class="ai-status" id="homeAiStatus"></div>
         </div>
 
         <!-- KHUNG 4:3 — DUY NHẤT 1 VIDEO TỰ CHẠY KHI VÀO WEB -->
@@ -869,19 +879,40 @@
     </section>
   </main>
 
-  <!-- MODAL THÊM VIDEO -->
+  <!-- MODAL THÊM VIDEO + AI PHỤ ĐỀ -->
   <div id="addModal" style="display:none; position:fixed; inset:0; background:rgba(20,20,22,0.45); z-index:80; align-items:center; justify-content:center; padding:16px;">
-    <div class="panel" style="max-width:480px; width:100%;">
-      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">➕ Thêm video vào KotoFlow Studio</h3>
-      <input type="text" class="field" id="modalLink" style="width:100%; margin-bottom:8px;" placeholder="Dán link YouTube..." />
+    <div class="panel" style="max-width:520px; width:100%;">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">➕ Thêm video & AI tự chia câu + dịch</h3>
+      <input type="text" class="field" id="modalLink" style="width:100%; margin-bottom:8px;" placeholder="Dán link YouTube (VD: https://youtu.be/...)" />
       <input type="text" class="field" id="modalName" style="width:100%; margin-bottom:8px;" placeholder="Tên bài học..." />
-      <select class="select-control" id="modalLang" style="width:100%; margin-bottom:12px;">
-        <option value="en">🇺🇸 Tiếng Anh</option>
-        <option value="ja">🇯🇵 Tiếng Nhật</option>
+      <select class="select-control" id="modalLang" style="width:100%; margin-bottom:8px;">
+        <option value="en">🇺🇸 Tiếng Anh → Dịch tiếng Việt</option>
+        <option value="ja">🇯🇵 Tiếng Nhật → Dịch tiếng Việt</option>
       </select>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <textarea class="field" id="modalTranscript" style="width:100%; min-height:80px; margin-bottom:6px;" placeholder="Tùy chọn: Dán transcript / lời thoại hoặc nội dung SRT để AI chia mốc thời gian & dịch chuẩn từng câu..."></textarea>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:12px; font-weight:700; color:var(--text-sub); cursor:pointer;">
+          📄 Hoặc chọn file phụ đề (.srt / .vtt / .txt):
+          <input type="file" accept=".srt,.vtt,.txt" onchange="loadSubFileToModal(this.files[0])" />
+        </label>
+      </div>
+      <div class="ai-status" id="modalAiStatus"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
         <button class="btn" onclick="toggleAddModal(false)">Đóng</button>
-        <button class="btn btn-mint" onclick="saveFromModal()">Lưu & Học ngay</button>
+        <button class="btn btn-mint" id="modalSaveBtn" onclick="saveFromModal()">AI tạo phụ đề & Học ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GEMINI API KEY -->
+  <div id="apiModal" style="display:none; position:fixed; inset:0; background:rgba(20,20,22,0.45); z-index:90; align-items:center; justify-content:center; padding:16px;">
+    <div class="panel" style="max-width:460px; width:100%;">
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">🔑 Cấu hình Gemini API Key</h3>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">Key được lưu cục bộ trên trình duyệt của bạn để AI tự nghe video/âm thanh, chia mốc giây từng câu và dịch song ngữ.</p>
+      <input type="password" class="field" id="apiKeyInput" style="width:100%; margin-bottom:12px;" placeholder="Dán Gemini API Key (AIza...)" />
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeApiModal()">Đóng</button>
+        <button class="btn btn-mint" onclick="saveApiKey()">Lưu Key</button>
       </div>
     </div>
   </div>
@@ -972,7 +1003,10 @@
     const HIRA = [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],['わ','wa'],['を','o/wo'],['ん','n']];
     const KATA = HIRA.map(([_, r], i) => [['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'][i], r]);
 
+    const STORAGE_KEY_API = 'kotoflow_gemini_api_key_v1';
+
     const app = {
+      apiKey: localStorage.getItem(STORAGE_KEY_API) || '',
       topic: 'Tất cả',
       langFilter: 'all',
       lessonId: 'jennie-moncler',
@@ -984,8 +1018,176 @@
       kanaMode: 'hiragana',
       scores: { accuracy: 0, fluency: 0, completeness: 0, overall: 0, heard: '', tip: '' },
       player: null,
-      ticker: null
+      ticker: null,
+      localTicker: null
     };
+
+    function refreshApiButton() {
+      const btn = document.getElementById('apiKeyBtn');
+      if (!btn) return;
+      btn.textContent = app.apiKey ? '🔑 AI Đã nối Key' : '🔑 Gemini API Key';
+      btn.classList.toggle('btn-mint', Boolean(app.apiKey));
+    }
+
+    function openApiModal() {
+      document.getElementById('apiKeyInput').value = app.apiKey || '';
+      document.getElementById('apiModal').style.display = 'flex';
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').style.display = 'none';
+    }
+
+    function saveApiKey() {
+      const val = (document.getElementById('apiKeyInput').value || '').trim();
+      app.apiKey = val;
+      if (val) {
+        localStorage.setItem(STORAGE_KEY_API, val);
+      } else {
+        localStorage.removeItem(STORAGE_KEY_API);
+      }
+      refreshApiButton();
+      closeApiModal();
+    }
+
+    function buildCuesFromItems(items, lang) {
+      const cleanList = (Array.isArray(items) ? items : [])
+        .map((it, idx) => {
+          const start = Math.max(0, Number(it.start ?? idx * 6) || 0);
+          const end = Math.max(start + 2, Number(it.end ?? start + 6) || start + 6);
+          const en = String(it.en || it.text || '').trim();
+          const vi = String(it.vi || '').trim();
+          if (!en) return null;
+          const tokens = (lang === 'ja' ? en.split(/\s+/).filter(Boolean) : en.split(/\s+/).filter(Boolean)).map(w => ({ w }));
+          return { start, end, en, vi, tokens };
+        })
+        .filter(Boolean);
+
+      if (cleanList.length) return cleanList;
+      return [{
+        start: 0,
+        end: 8,
+        en: 'Listen and follow the subtitle line by line.',
+        vi: 'Nghe và theo dõi phụ đề từng câu.',
+        tokens: 'Listen and follow the subtitle line by line.'.split(/\s+/).map(w => ({ w }))
+      }];
+    }
+
+    function parseSrtOrTextCues(rawText, lang) {
+      const text = String(rawText || '').trim();
+      if (!text) return [];
+
+      const toSec = hms => {
+        const parts = hms.trim().replace(',', '.').split(':').map(Number);
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        return Number(hms) || 0;
+      };
+
+      const srtBlocks = text.split(/\r?\n\s*\r?\n/);
+      const parsed = [];
+      for (const blk of srtBlocks) {
+        const lines = blk.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const timeLine = lines.find(l => l.includes('-->'));
+        if (timeLine) {
+          const [sRaw, eRaw] = timeLine.split('-->');
+          const start = toSec(sRaw.trim().split(/\s+/)[0]);
+          const end = toSec(eRaw.trim().split(/\s+/)[0]);
+          const body = lines.filter(l => l !== timeLine && !/^\d+$/.test(l)).join(' ').trim();
+          if (body) parsed.push({ start, end: Math.max(start + 2, end), en: body, vi: '' });
+        }
+      }
+      if (parsed.length) return parsed;
+
+      const sentences = text
+        .split(/(?<=[.!?。！？])\s+|\r?\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      return sentences.map((en, idx) => ({
+        start: idx * 6,
+        end: idx * 6 + 6,
+        en,
+        vi: ''
+      }));
+    }
+
+    async function callGeminiJson(parts) {
+      if (!app.apiKey) {
+        throw new Error('Bạn chưa nhập Gemini API Key. Bấm nút "🔑 Gemini API Key" ở góc trên để thêm Key.');
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(app.apiKey)}`;
+      const body = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                start: { type: 'NUMBER' },
+                end: { type: 'NUMBER' },
+                en: { type: 'STRING' },
+                vi: { type: 'STRING' }
+              },
+              required: ['start', 'end', 'en', 'vi']
+            }
+          }
+        }
+      };
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Lỗi gọi Gemini (${res.status}): ${errText.slice(0, 180)}`);
+      }
+
+      const data = await res.json();
+      const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+      return JSON.parse(rawJson);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function generateSubtitlesWithAI({ lang, title, ytId, transcriptOrSrt, mediaFile }) {
+      const langLabel = lang === 'ja' ? 'Tiếng Nhật' : 'Tiếng Anh';
+      const systemInstruction = `Bạn là trợ lý phụ đề học ngoại ngữ. Hãy chia nội dung thành từng câu ngắn rõ ràng kèm khoảng thời gian start và end (tính bằng giây, số thực), giữ nguyên văn câu gốc (${langLabel}) trong trường "en" và dịch tự nhiên sang tiếng Việt trong trường "vi". Không thêm phiên âm tự chế.`;
+
+      if (mediaFile && mediaFile.size <= 18 * 1024 * 1024) {
+        const b64 = await fileToBase64(mediaFile);
+        const prompt = `${systemInstruction}\nHãy nghe file media này và xuất danh sách phụ đề từng câu kèm start, end, en, vi.`;
+        return await callGeminiJson([
+          { inlineData: { mimeType: mediaFile.type || 'video/mp4', data: b64 } },
+          { text: prompt }
+        ]);
+      }
+
+      const seedCues = parseSrtOrTextCues(transcriptOrSrt, lang);
+      const sourceBlock = seedCues.length
+        ? `Dữ liệu phụ đề/lời thoại đầu vào:\n${JSON.stringify(seedCues)}`
+        : `Video có tiêu đề "${title}"${ytId ? ` (YouTube ID: ${ytId})` : ''}. Hãy tạo chuỗi câu học ${langLabel} thực tế theo từng mốc thời gian hợp lý kèm bản dịch tiếng Việt "vi".`;
+
+      const prompt = `${systemInstruction}\n${sourceBlock}`;
+      return await callGeminiJson([{ text: prompt }]);
+    }
 
     function poolLessons() {
       return [...LESSONS, ...app.customLessons];
@@ -1161,7 +1363,7 @@
           goal: 'Shadowing & Phát âm',
           topics: ['Giao tiếp'],
           shelves: [],
-          cues: [{ start: s.start || 0, end: (s.start || 0) + 8, en: s.title, vi: s.vi, tokens: s.title.split(/\s+/).map(w => ({ w })) }]
+          cues: buildCuesFromItems([{ start: s.start || 0, end: (s.start || 0) + 8, en: s.title, vi: s.vi }], s.lang)
         });
       }
       launchLesson(id);
@@ -1172,54 +1374,90 @@
       return m ? m[1] : null;
     }
 
-    function createFromHomeLink() {
-      const id = parseYouTubeId(document.getElementById('homeYtInput').value.trim());
-      if (!id) {
+    async function createFromHomeLink() {
+      const ytId = parseYouTubeId(document.getElementById('homeYtInput').value.trim());
+      if (!ytId) {
         alert('Vui lòng dán link YouTube hợp lệ.');
         return;
       }
-      const key = 'custom-' + Date.now();
-      app.customLessons.unshift({
-        id: key,
-        title: `Bài học YouTube (${id})`,
-        lang: 'en',
-        ytId: id,
-        level: 'B1 Trung cấp',
-        goal: 'Shadowing & Phát âm',
-        topics: ['Truyền thông'],
-        shelves: ['Playlist'],
-        cues: [{ start: 0, end: 8, en: 'Listen closely and shadow each phrase.', vi: 'Nghe kỹ và luyện shadowing từng cụm.', tokens: 'Listen closely and shadow each phrase.'.split(' ').map(w => ({ w })) }]
-      });
-      paintLibrary();
-      paintHomeShelves();
-      launchLesson(key);
+
+      const statusEl = document.getElementById('homeAiStatus');
+      const btnEl = document.getElementById('homeCreateBtn');
+      const title = `Bài học YouTube (${ytId})`;
+
+      try {
+        btnEl.disabled = true;
+        statusEl.textContent = '⏳ AI đang chia mốc thời gian từng câu và dịch tiếng Việt...';
+        const aiItems = await generateSubtitlesWithAI({ lang: 'en', title, ytId });
+        const key = 'custom-' + Date.now();
+        app.customLessons.unshift({
+          id: key,
+          title,
+          lang: 'en',
+          ytId,
+          level: 'B1 Trung cấp',
+          goal: 'Shadowing & Phát âm',
+          topics: ['Truyền thông'],
+          shelves: ['Playlist'],
+          cues: buildCuesFromItems(aiItems, 'en')
+        });
+        statusEl.textContent = '';
+        paintLibrary();
+        paintHomeShelves();
+        launchLesson(key);
+      } catch (err) {
+        statusEl.textContent = `⚠️ ${err.message}`;
+      } finally {
+        btnEl.disabled = false;
+      }
     }
 
-    function createFromLocalFile(file) {
+    async function createFromLocalFile(file) {
       if (!file) return;
+      const statusEl = document.getElementById('homeAiStatus');
       const url = URL.createObjectURL(file);
       const key = 'local-' + Date.now();
-      app.customLessons.unshift({
-        id: key,
-        title: `Video tải lên: ${file.name}`,
-        lang: 'en',
-        ytId: 'Q1Xbl8SOb3g',
-        localSrc: url,
-        level: 'B1 Trung cấp',
-        goal: 'Shadowing & Phát âm',
-        topics: ['Truyền thông'],
-        shelves: ['Playlist'],
-        cues: [{ start: 0, end: 8, en: 'Shadow along with your uploaded video.', vi: 'Luyện shadowing cùng video vừa tải lên.', tokens: 'Shadow along with your uploaded video.'.split(' ').map(w => ({ w })) }]
-      });
-      paintLibrary();
-      launchLesson(key);
+      const title = `Video tải lên: ${file.name}`;
+
+      try {
+        statusEl.textContent = '⏳ AI đang nghe file và tạo phụ đề chia thời gian + dịch Việt...';
+        const aiItems = await generateSubtitlesWithAI({ lang: 'en', title, mediaFile: file });
+        app.customLessons.unshift({
+          id: key,
+          title,
+          lang: 'en',
+          ytId: 'Q1Xbl8SOb3g',
+          localSrc: url,
+          level: 'B1 Trung cấp',
+          goal: 'Shadowing & Phát âm',
+          topics: ['Truyền thông'],
+          shelves: ['Playlist'],
+          cues: buildCuesFromItems(aiItems, 'en')
+        });
+        statusEl.textContent = '';
+        paintLibrary();
+        paintHomeShelves();
+        launchLesson(key);
+      } catch (err) {
+        statusEl.textContent = `⚠️ ${err.message}`;
+      }
     }
 
     function toggleAddModal(open) {
       document.getElementById('addModal').style.display = open ? 'flex' : 'none';
+      if (open) document.getElementById('modalAiStatus').textContent = '';
     }
 
-    function saveFromModal() {
+    function loadSubFileToModal(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('modalTranscript').value = String(reader.result || '');
+      };
+      reader.readAsText(file);
+    }
+
+    async function saveFromModal() {
       const ytId = parseYouTubeId(document.getElementById('modalLink').value.trim());
       if (!ytId) {
         alert('Link YouTube chưa hợp lệ.');
@@ -1227,22 +1465,36 @@
       }
       const title = document.getElementById('modalName').value.trim() || `Video (${ytId})`;
       const lang = document.getElementById('modalLang').value;
-      const key = 'mod-' + Date.now();
-      app.customLessons.unshift({
-        id: key,
-        title,
-        lang,
-        ytId,
-        level: lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
-        goal: 'Shadowing & Phát âm',
-        topics: [lang === 'ja' ? 'Tiếng Nhật cơ bản' : 'Giao tiếp'],
-        shelves: ['Playlist'],
-        cues: [{ start: 0, end: 8, en: lang === 'ja' ? 'まいにち れんしゅう します。' : 'I practice every day.', vi: 'Tôi luyện tập mỗi ngày.', tokens: [{ w: lang === 'ja' ? 'まいにち' : 'I' }, { w: lang === 'ja' ? 'れんしゅう' : 'practice' }, { w: lang === 'ja' ? 'します。' : 'every day.' }] }]
-      });
-      toggleAddModal(false);
-      paintLibrary();
-      paintHomeShelves();
-      launchLesson(key);
+      const transcriptOrSrt = document.getElementById('modalTranscript').value.trim();
+
+      const statusEl = document.getElementById('modalAiStatus');
+      const btnEl = document.getElementById('modalSaveBtn');
+
+      try {
+        btnEl.disabled = true;
+        statusEl.textContent = '⏳ AI đang xử lý phụ đề theo từng khoảng thời gian và dịch...';
+        const aiItems = await generateSubtitlesWithAI({ lang, title, ytId, transcriptOrSrt });
+        const key = 'mod-' + Date.now();
+        app.customLessons.unshift({
+          id: key,
+          title,
+          lang,
+          ytId,
+          level: lang === 'ja' ? 'Beginner / N5' : 'B1 Trung cấp',
+          goal: 'Shadowing & Phát âm',
+          topics: [lang === 'ja' ? 'Tiếng Nhật cơ bản' : 'Giao tiếp'],
+          shelves: ['Playlist'],
+          cues: buildCuesFromItems(aiItems, lang)
+        });
+        toggleAddModal(false);
+        paintLibrary();
+        paintHomeShelves();
+        launchLesson(key);
+      } catch (err) {
+        statusEl.textContent = `⚠️ ${err.message}`;
+      } finally {
+        btnEl.disabled = false;
+      }
     }
 
     const ytTag = document.createElement('script');
@@ -1255,11 +1507,34 @@
       }
     };
 
+    function syncCueAtTime(t) {
+      document.getElementById('studioTimer').textContent = `⏱️ ${clockText(t)}`;
+      const follow = document.getElementById('autoFollowCue');
+      if (!follow || !follow.checked) return;
+      const l = activeLesson();
+      const idx = l.cues.findIndex((c, i) => {
+        const next = l.cues[i + 1] ? l.cues[i + 1].start : (c.end || c.start + 8);
+        return t >= c.start && t < next;
+      });
+      if (idx !== -1 && idx !== app.cueIdx) {
+        app.cueIdx = idx;
+        paintCueLine();
+        paintWorkbench();
+      }
+    }
+
     function mountPlayer() {
+      if (app.ticker) clearInterval(app.ticker);
+      if (app.localTicker) clearInterval(app.localTicker);
+
       const l = activeLesson();
       const box = document.getElementById('studioStage');
       if (l.localSrc) {
-        box.innerHTML = `<video src="${l.localSrc}" controls playsinline></video>`;
+        box.innerHTML = `<video id="studioLocalVideo" src="${l.localSrc}" controls playsinline></video>`;
+        const vid = document.getElementById('studioLocalVideo');
+        app.localTicker = setInterval(() => {
+          if (vid) syncCueAtTime(vid.currentTime || 0);
+        }, 300);
         return;
       }
       box.innerHTML = `<div id="ytHost"></div>`;
@@ -1278,20 +1553,7 @@
       if (app.ticker) clearInterval(app.ticker);
       app.ticker = setInterval(() => {
         if (!app.player || typeof app.player.getCurrentTime !== 'function') return;
-        const t = app.player.getCurrentTime();
-        document.getElementById('studioTimer').textContent = `⏱️ ${clockText(t)}`;
-        const follow = document.getElementById('autoFollowCue');
-        if (!follow || !follow.checked) return;
-        const l = activeLesson();
-        const idx = l.cues.findIndex((c, i) => {
-          const next = l.cues[i + 1] ? l.cues[i + 1].start : (c.end || c.start + 8);
-          return t >= c.start && t < next;
-        });
-        if (idx !== -1 && idx !== app.cueIdx) {
-          app.cueIdx = idx;
-          paintCueLine();
-          paintWorkbench();
-        }
+        syncCueAtTime(app.player.getCurrentTime());
       }, 300);
     }
 
@@ -1300,7 +1562,11 @@
       if (idx < 0 || idx >= l.cues.length) return;
       app.cueIdx = idx;
       const c = l.cues[idx];
-      if (app.player && typeof app.player.seekTo === 'function') {
+      const localVid = document.getElementById('studioLocalVideo');
+      if (localVid) {
+        localVid.currentTime = c.start;
+        if (play) localVid.play().catch(() => {});
+      } else if (app.player && typeof app.player.seekTo === 'function') {
         app.player.seekTo(c.start, true);
         if (play && typeof app.player.playVideo === 'function') app.player.playVideo();
       }
@@ -1532,6 +1798,7 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
+    refreshApiButton();
     loadVoices();
     paintTopics();
     paintHomeShelves();
